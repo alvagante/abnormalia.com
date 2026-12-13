@@ -1,0 +1,13 @@
+main { background: #041023; }
+main header { text-shadow: 0 2px 14px #041023; }
+main:fullscreen header, main.expanded header { display: none; }
+main nav { text-shadow: 0 1px 5px #041023; }
+#ink { width: 29px; }
+#shake { color: #8cf5ff; }
+#shake:hover { color: #ff9466; }
+@media (max-width: 455px) {
+  main nav { width: 96%; justify-content: space-evenly; }
+}
+@media (max-width: 350px) {
+  main nav { font-size: 11px; }
+}

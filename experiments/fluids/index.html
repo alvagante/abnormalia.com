@@ -1,0 +1,85 @@
+---
+layout: null
+title: Fluids
+description: Tap to drop ink. Drag to stir the water. Shake to mix it all up.
+experiment: true
+number: '003'
+interactive_preview: true
+preview: /experiments/fluids/fluids.js
+---
+<!doctype html>
+<html lang="en">
+<head>
+  {% include head.html %}
+  <link rel="stylesheet" href="../controls.css">
+  <link rel="stylesheet" href="fluids.css">
+  <script defer src="../fullscreen.js"></script>
+  <script defer src="fluids.js"></script>
+</head>
+<body class="home">
+  {% include header-home.html section="experiments" %}
+  <main>
+    <canvas id="fluids" aria-label="Ink in water. Tap to add ink, drag to stir or press W to shake. Use arrow keys to aim and Enter to drop ink."></canvas>
+    <nav aria-label="Fluids controls">
+      <button id="fullscreen" type="button" aria-label="Fullscreen" aria-keyshortcuts="F" title="Fullscreen (F)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M2 6V2H6 M10 2H14V6 M14 10V14H10 M6 14H2V10"/>
+          <path d="M6 2V6H2 M14 6H10V2 M10 14V10H14 M2 10H6V14"/>
+        </svg> <kbd>F</kbd>
+      </button>
+      <button id="pause" type="button" aria-label="Pause" aria-keyshortcuts="Space" title="Pause (Space)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M3 2h3v12H3z M10 2h3v12h-3z"/>
+          <path d="M4 1 15 8 4 15Z"/>
+        </svg> <kbd>Space</kbd>
+      </button>
+      <button id="undo" type="button" disabled aria-label="Undo" aria-keyshortcuts="Meta+Z Control+Z" title="Undo (⌘Z or Ctrl+Z)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M6 2 2 6 6 10 M2 6H10A4 4 0 0 1 10 14H6"/>
+        </svg><span> Undo <kbd>⌘Z</kbd></span>
+      </button>
+      <button id="redo" type="button" disabled aria-label="Redo" aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z Control+Y" title="Redo (⌘⇧Z or Ctrl+Shift+Z)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M10 2 14 6 10 10 M14 6H6A4 4 0 0 0 6 14H10"/>
+        </svg><span> Redo <kbd>⌘⇧Z</kbd></span>
+      </button>
+      <button id="shake" type="button" aria-keyshortcuts="W" title="Shake water (W)">Shake <kbd>W</kbd></button>
+      <button id="save" type="button" aria-label="Save PNG" aria-keyshortcuts="S" title="Save PNG (S)"><span>↓ </span>PNG <kbd>S</kbd></button>
+      <button id="clear" type="button" aria-keyshortcuts="C" title="Clear the water (C)">Clear <kbd>C</kbd></button>
+      <button id="reset" type="button" aria-keyshortcuts="R" title="Restore the original ink (R)"><span>↻ </span>Reset <kbd>R</kbd></button>
+      <details>
+        <summary aria-keyshortcuts="P" title="Settings (P)">Settings <kbd>P</kbd></summary>
+        <section aria-label="Fluids settings">
+          <label>Colours
+            <select id="theme">
+              <option>Electric</option>
+              <option>Reef</option>
+              <option>Sunset</option>
+              <option>Glacier</option>
+              <option disabled>Custom</option>
+            </select>
+          </label>
+          <div id="swatches"></div>
+          <label>Ink
+            <select id="mode">
+              <option value="cycle">Cycle colours</option>
+              <option value="fixed">Single colour</option>
+            </select>
+            <input id="ink" type="color" value="#19e4ff" aria-label="Ink colour">
+          </label>
+          <label>Vividness <input id="vividness" type="range" min="0" max="200" value="100"></label>
+          <label>Drop size <input id="size" type="range" min="2" max="15" value="6"></label>
+          <label>Swirl <input id="swirl" type="range" min="0" max="200" value="100"></label>
+          <label>Shake strength <input id="strength" type="range" min="10" max="200" value="100"></label>
+          <label>Ripples <input id="ripples" type="range" min="0" max="200" value="100"></label>
+          <button id="defaults" type="button">Restore defaults</button>
+        </section>
+      </details>
+    </nav>
+    <header>
+      <h1>Fluids<span>.</span></h1>
+      <p>{{ page.description }}</p>
+    </header>
+  </main>
+</body>
+</html>
