@@ -1,0 +1,85 @@
+---
+layout: null
+title: Lightning
+description: Click or tap to call down a bolt.
+experiment: true
+number: '005'
+interactive_preview: true
+preview: /experiments/lightning/lightning.js
+---
+<!doctype html>
+<html lang="en">
+<head>
+  {% include head.html %}
+  <link rel="stylesheet" href="../controls.css">
+  <link rel="stylesheet" href="lightning.css">
+  <script defer src="../fullscreen.js"></script>
+  <script defer src="lightning.js"></script>
+</head>
+<body class="home">
+  {% include header-home.html section="experiments" %}
+  <main>
+    <canvas id="lightning" aria-label="Click or tap to create lightning. Use arrow keys to aim and press Enter to strike. Press E to erase."></canvas>
+    <nav aria-label="Lightning controls">
+      <button id="fullscreen" type="button" aria-label="Fullscreen" aria-keyshortcuts="F" title="Fullscreen (F)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M2 6V2H6 M10 2H14V6 M14 10V14H10 M6 14H2V10"/>
+          <path d="M6 2V6H2 M14 6H10V2 M10 14V10H14 M2 10H6V14"/>
+        </svg> <kbd>F</kbd>
+      </button>
+      <button id="pause" type="button" aria-label="Pause" aria-keyshortcuts="Space" title="Pause (Space)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M3 2h3v12H3z M10 2h3v12h-3z"/>
+          <path d="M4 1 15 8 4 15Z"/>
+        </svg> <kbd>Space</kbd>
+      </button>
+      <button id="undo" type="button" disabled aria-label="Undo" aria-keyshortcuts="Meta+Z Control+Z" title="Undo (⌘Z or Ctrl+Z)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M6 2 2 6 6 10 M2 6H10A4 4 0 0 1 10 14H6"/>
+        </svg><span> Undo <kbd>⌘Z</kbd></span>
+      </button>
+      <button id="redo" type="button" disabled aria-label="Redo" aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z Control+Y" title="Redo (⌘⇧Z or Ctrl+Shift+Z)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M10 2 14 6 10 10 M14 6H6A4 4 0 0 0 6 14H10"/>
+        </svg><span> Redo <kbd>⌘⇧Z</kbd></span>
+      </button>
+      <button id="eraser" type="button" aria-pressed="false" aria-keyshortcuts="E" title="Erase bolts (E)">Erase <kbd>E</kbd></button>
+      <button id="save" type="button" aria-label="Save PNG" aria-keyshortcuts="S" title="Save PNG (S)"><span>↓ </span>PNG <kbd>S</kbd></button>
+      <button id="clear" type="button" aria-keyshortcuts="C" title="Clear all bolts (C)">Clear <kbd>C</kbd></button>
+      <button id="reset" type="button" aria-keyshortcuts="R" title="Restore the original arc (R)"><span>↻ </span>Reset <kbd>R</kbd></button>
+      <details>
+        <summary aria-keyshortcuts="P" title="Settings (P)">Settings <kbd>P</kbd></summary>
+        <section aria-label="Lightning settings">
+          <label>Colours
+            <select id="theme">
+              <option>Voltage</option>
+              <option>Plasma</option>
+              <option>Solar</option>
+              <option>Aurora</option>
+              <option disabled>Custom</option>
+            </select>
+          </label>
+          <div id="swatches"></div>
+          <label>Intensity <output for="intensity"></output>
+            <input id="intensity" type="range" min="10" max="200" value="100">
+          </label>
+          <label>Branching <output for="branching"></output>
+            <input id="branching" type="range" min="0" max="200" value="100">
+          </label>
+          <label>Thickness <output for="thickness"></output>
+            <input id="thickness" type="range" min="1" max="8" step=".5" value="2">
+          </label>
+          <label>Speed <output for="speed"></output>
+            <input id="speed" type="range" min="0" max="200" value="100">
+          </label>
+          <button id="defaults" type="button">Restore defaults</button>
+        </section>
+      </details>
+    </nav>
+    <header>
+      <h1>Lightning<span>.</span></h1>
+      <p>{{ page.description }}</p>
+    </header>
+  </main>
+</body>
+</html>

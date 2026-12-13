@@ -12,7 +12,7 @@
     Frost: '141853 2348cb 008efe 5deaff f4ffff'
   };
   const colours = themes.Bonfire.split(' ');
-  const palette = new Uint8ClampedArray(256*3);
+  let palette, fuelTint, heatTint;
   const options = {wind: 0, intensity: 100, size: 32, sparks: 100};
   const past = [], future = [];
   const random = Math.random;
@@ -23,6 +23,7 @@
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function tint() {
+    palette = new Uint8ClampedArray(256*3);
     const stops = ['08050e', ...colours].map(hex => hex.match(/../g).map(pair => parseInt(pair, 16)));
     for (let i = 0; i < 256; i++) {
       const t = i/51, n = Math.min(4, Math.floor(t));
@@ -44,12 +45,15 @@
       + dy*(tile[b+l]+dx*(tile[b+r]-tile[b+l]));
   }
 
-  function sample(x, y) {
+  function sample(x, y, result) {
     if (x < 0 || x >= w-1 || y >= h-1) return 0;
     const a = (y|0)*w+(x|0), b = a+w;
     const fx = x-(x|0), fy = y-(y|0);
-    return (1-fy)*(heat[a]+fx*(heat[a+1]-heat[a]))
-      + fy*(heat[b]+fx*(heat[b+1]-heat[b]));
+    const tl = (1-fy)*(1-fx)*heat[a], tr = (1-fy)*fx*heat[a+1];
+    const bl = fy*(1-fx)*heat[b], br = fy*fx*heat[b+1];
+    const strongest = Math.max(tl, tr, bl, br);
+    result.tint = heatTint[strongest === tl ? a : strongest === tr ? a+1 : strongest === bl ? b : b+1];
+    return tl+tr+bl+br;
   }
 
   function advance() {
@@ -59,6 +63,7 @@
     const wind = options.wind/100, intensity = options.intensity/100;
     const rise = h*(.009+.009*intensity);
     const scale = 1/Math.min(h, w);
+    const farSource = {}, nearSource = {};
     const cooling = .045/(.4+.6*intensity);
     // Heat travels upwards only, so rows below the current row still hold the previous frame.
     for (let y = 0; y < h; y++) {
@@ -70,16 +75,22 @@
         const dx = rise*(wind*1.35 + roll*.72 + flicker*.32);
         const dy = rise*(1 + .68*noise(x*scale*10+6, offset*6+time*3) + .28*flicker);
         // Spread the rising heat along its path so a narrow stroke leaves no gaps.
-        const far = sample(x-dx, y+Math.max(1, dy));
-        const near = sample(x-dx*.4, y+Math.max(1, dy*.4));
+        const far = sample(x-dx, y+Math.max(1, dy), farSource);
+        const near = sample(x-dx*.4, y+Math.max(1, dy*.4), nearSource);
         const value = .6*far + .4*near;
-        heat[k] = Math.max(0, value-.76*cooling*(1+.65*flicker), fuel[k]*(.94 + roll*.21 + flicker*.17));
+        const sourceHeat = fuel[k]*(.94 + roll*.21 + flicker*.17);
+        const rising = value-.76*cooling*(1+.65*flicker);
+        heat[k] = Math.max(0, rising, sourceHeat);
+        // Carry the gradient of the dominant heat source along the same flow.
+        if (heat[k] === 0) heatTint[k] = null;
+        else if (sourceHeat >= rising) heatTint[k] = fuelTint[k];
+        else heatTint[k] = far*.6 >= near*.4 ? farSource.tint : nearSource.tint;
         // The bottom bed sustains combustion. Airborne strokes burn out as heat rises.
         if (y < h*.92 && fuel[k]) {
           fuel[k] = Math.max(0, fuel[k] - .085*(1+.55*flicker));
         }
         if (fuel[k] && random() < fuel[k]*options.sparks*.19/(w*h)) {
-          embers.push({x, y, speed: .5+random(), life: .4+random(), phase: random()*6});
+          embers.push({x, y, tint: fuelTint[k], speed: .5+random(), life: .4+random(), phase: random()*6});
         }
       }
     }
@@ -96,9 +107,10 @@
     const gain = 255*Math.min(1.25, Math.sqrt(options.intensity/100));
     for (let i = 0; i < heat.length; i++) {
       const t = Math.min(255, Math.floor(heat[i]*gain))*3;
-      pixels[4*i] = palette[t];
-      pixels[4*i+1] = palette[t+1];
-      pixels[4*i+2] = palette[t+2];
+      const ramp = heatTint[i] || palette;
+      pixels[4*i] = ramp[t];
+      pixels[4*i+1] = ramp[t+1];
+      pixels[4*i+2] = ramp[t+2];
       pixels[4*i+3] = 255;
     }
     ctx.putImageData(image, 0, 0);
@@ -110,7 +122,8 @@
     ctx.filter = 'none';
     ctx.globalAlpha = .85;
     for (const e of embers) {
-      ctx.fillStyle = '#' + colours[Math.min(4, Math.floor(e.life*4))];
+      const t = 153*Math.min(5, 1+Math.floor(e.life*4));
+      ctx.fillStyle = 'rgb(' + e.tint[t] + ',' + e.tint[t+1] + ',' + e.tint[t+2] + ')';
       ctx.fillRect(e.x, e.y, .8, 1.6*e.speed);
     }
     ctx.restore();
@@ -126,10 +139,15 @@
   function reset() {
     fuel.fill(0);
     heat.fill(0);
+    fuelTint.fill(null);
+    heatTint.fill(null);
     embers = [];
     for (let x = 0; x < w; x++) {
       const height = h*(.054 + .014*Math.cos(x*13/w) + .009*noise(x*32/w, 0));
-      for (let y = h-1; y > h-height; y--) fuel[y*w+x] = 1;
+      for (let y = h-1; y > h-height; y--) {
+        fuel[y*w+x] = 1;
+        fuelTint[y*w+x] = palette;
+      }
     }
     for (let i = 0; i < 24; i++) advance();
   }
@@ -141,6 +159,8 @@
     h = canvas.height = Math.round(Math.sqrt(pixels/ratio));
     heat = new Float32Array(w*h);
     fuel = new Float32Array(w*h);
+    fuelTint = new Array(w*h);
+    heatTint = new Array(w*h);
     image = ctx.createImageData(w, h);
     reset();
   }
@@ -172,7 +192,8 @@
   }).observe(canvas);
 
   function snapshot() {
-    return {fuel: fuel.slice(), heat: heat.slice(), time, embers: embers.map(e => ({...e}))};
+    return {fuel: fuel.slice(), heat: heat.slice(), fuelTint: fuelTint.slice(), heatTint: heatTint.slice(),
+      time, embers: embers.map(e => ({...e}))};
   }
   function buttons() {
     get('undo').disabled = !past.length;
@@ -189,7 +210,7 @@
   function restore(from, to) {
     release();
     to.push(snapshot());
-    ({fuel, heat, time, embers} = from.pop());
+    ({fuel, heat, fuelTint, heatTint, time, embers} = from.pop());
     buttons();
     draw();
   }
@@ -218,6 +239,8 @@
           heat[k] *= keep;
           fuel[k] *= keep;
         } else {
+          if (weight >= fuel[k]) fuelTint[k] = palette;
+          if (weight >= heat[k]) heatTint[k] = palette;
           fuel[k] = Math.max(fuel[k], weight);
           heat[k] = Math.max(heat[k], weight);
         }
@@ -292,6 +315,8 @@
     release();
     fuel.fill(0);
     heat.fill(0);
+    fuelTint.fill(null);
+    heatTint.fill(null);
     embers = [];
     draw();
   };
@@ -322,7 +347,6 @@
       theme.value = 'Custom';
       colours[i] = input.value.slice(1);
       tint();
-      draw();
     };
     get('swatches').append(input);
     return input;
@@ -333,7 +357,6 @@
       colours[i] = hex;
     });
     tint();
-    draw();
   };
   const sliders = panel.querySelectorAll('input[type=range]');
   function applySettings() {

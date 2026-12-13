@@ -17,7 +17,7 @@
   let animationId, paused = false, running = false, lastTime, elapsed, colour = 0, fixed = false;
   const shades = new Uint32Array(17 * 256);
 
-  // Store pigment and brightness separately so edits recolour even moving grains.
+  // Resolve the shade at creation so moving and settled grains keep their pigment.
   function tint(index, hex) {
     const rgb = parseInt(hex, 16);
     for (let i = 1; i < 256; i++) {
@@ -31,7 +31,7 @@
   themes.Prism.split(' ').forEach((hex, i) => tint(i, hex));
 
   function grain(layer, light = 1) {
-    return layer*256 + Math.floor(light * (115 + random()*83));
+    return shades[layer*256 + Math.floor(light * (115 + random()*83))];
   }
 
   function resize(keep, old = {width, height, bed, top}) {
@@ -41,7 +41,7 @@
     frame = ctx.createImageData(width, height);
     pixels = new Uint32Array(frame.data.buffer);
     top = new Int32Array(width);
-    bed = new Uint16Array(pixels.length);
+    bed = new Uint32Array(pixels.length);
     previous = held = keyPoint = null;
     if (keep && old.bed) {
       for (let x = 0; x < width; x++) {
@@ -79,8 +79,8 @@
   }
 
   function draw() {
-    for (let i = 0; i < bed.length; i++) pixels[i] = shades[bed[i]];
-    for (const p of flight) pixels[Math.floor(p.y)*width + Math.floor(p.x)] = shades[p.c];
+    pixels.set(bed);
+    for (const p of flight) pixels[Math.floor(p.y)*width + Math.floor(p.x)] = p.c;
     ctx.putImageData(frame, 0, 0);
   }
 
@@ -403,7 +403,6 @@
     input.oninput = () => {
       theme.value = 'Custom';
       tint(i, input.value.slice(1));
-      draw();
     };
     get('swatches').append(input);
     return input;
@@ -424,14 +423,12 @@
       swatches[i].value = '#' + hex;
       tint(i, hex);
     });
-    draw();
   };
   get('pour').onchange = () => { fixed = get('pour').value === 'fixed'; };
   get('ink').oninput = () => {
     tint(16, get('ink').value.slice(1));
     get('pour').value = 'fixed';
     fixed = true;
-    draw();
   };
   tint(16, get('ink').value.slice(1));
   for (const name of Object.keys(options)) {

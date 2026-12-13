@@ -46,6 +46,8 @@
   }
   themes.Nebula.split(' ').forEach((hex, i) => tint(i, hex));
 
+  let background = {stars: sparks.slice(), haze: clouds[2]};
+
   function populate() {
     const count = stage ? get('count').valueAsNumber : 5400;
     if (stars.length > count) stars.length = count;
@@ -59,7 +61,7 @@
       const y = r * Math.sin(phase) + .033 * noise();
       const tint = Math.min(4, Math.floor(4*r + random() * 1.4));
       stars.push({x, y, vx: -y*speed, vy: x*speed, z: noise() * .047,
-        tint: !dust && random() < .18 ? 4 : tint,
+        sprite: dust ? clouds[tint] : sparks[random() < .18 ? 4 : tint],
         size: dust ? 32 + random()*68 : 2 + 7 * random()**5, dust});
     }
   }
@@ -85,7 +87,7 @@
     for (let i = 0; i < width*height/(560*pixel*pixel); i++) {
       const size = pixel * (random() < .04 ? 9 : 1 + random()*3);
       bg.globalAlpha = .15 + random()*.55;
-      bg.drawImage(sparks[i%5], random()*width, random()*height, size, size);
+      bg.drawImage(background.stars[i%5], random()*width, random()*height, size, size);
     }
   }
 
@@ -122,19 +124,19 @@
     ctx.translate(cx, cy);
     ctx.rotate(-angle);
     ctx.globalAlpha = .48;
-    ctx.drawImage(clouds[2], -scale, -scale*tilt, 2*scale, 2*scale*tilt);
+    ctx.drawImage(background.haze, -scale, -scale*tilt, 2*scale, 2*scale*tilt);
     const unit = Math.min(pixel, scale/350);
     for (const star of stars) {
       const size = star.size * (star.dust ? scale/500 : unit);
       ctx.globalAlpha = star.dust ? .11 : .84;
-      ctx.drawImage((star.dust ? clouds : sparks)[star.tint], star.x*scale-size/2, (star.y*tilt+star.z)*scale-size/2, size, size);
+      ctx.drawImage(star.sprite, star.x*scale-size/2, (star.y*tilt+star.z)*scale-size/2, size, size);
     }
     ctx.globalAlpha = 1;
     for (const point of wells) {
       const x = point.x*scale, y = point.y*tilt*scale;
       const radius = 4*pixel + Math.sqrt(point.mass)*scale*.32;
       ctx.globalCompositeOperation = 'lighter';
-      ctx.drawImage(sparks[1], x-3*radius, y-3*radius, 6*radius, 6*radius);
+      ctx.drawImage(point.sprite, x-3*radius, y-3*radius, 6*radius, 6*radius);
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, tau);
       ctx.globalCompositeOperation = 'source-over';
@@ -188,7 +190,7 @@
     checkpoint();
     const c = Math.cos(angle), s = Math.sin(angle);
     held = {x: (x*c-y*s)/scale, y: (x*s+y*c)/(tilt*scale),
-      pointerId, mass: .002, start: performance.now()};
+      pointerId, sprite: sparks[1], mass: .002, start: performance.now()};
     // Bound the per-star force calculations on long runs.
     wells = [...wells.slice(-23), held];
     if (stage) document.body.classList.add('playing');
@@ -240,8 +242,6 @@
     input.oninput = () => {
       theme.value = 'Custom';
       tint(i, input.value.slice(1));
-      paintSky();
-      draw();
     };
     get('swatches').append(input);
     return input;
@@ -251,8 +251,6 @@
       swatches[i].value = '#' + hex;
       tint(i, hex);
     });
-    paintSky();
-    draw();
   };
 
   const sliders = panel.querySelectorAll('input[type=range]');
@@ -323,6 +321,8 @@
     wells = [];
     past.length = future.length = 0;
     stars.length = rotation = 0;
+    background = {stars: sparks.slice(), haze: clouds[2]};
+    paintSky();
     populate();
     buttons();
     draw();
