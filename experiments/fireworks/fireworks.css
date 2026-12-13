@@ -1,0 +1,15 @@
+main { background: #040516; }
+main header { top: max(52px, 9%); text-shadow: 0 2px 14px #040516; }
+.home main h1 { font-size: min(15vw, 13cqh); }
+main:fullscreen header, main.expanded header { display: none; }
+#ink { width: 29px; }
+#auto[aria-pressed=true] { color: #ffb187; background: #ff996c26; border-radius: 8px; }
+section label:has(output) { display: grid; grid-template-columns: 1fr auto; gap: 0; margin-top: 12px; }
+output { color: #ffb187; }
+input[type=range] { grid-column: 1 / -1; width: 100%; }
+@media (max-width: 455px) {
+  main nav { width: 96%; justify-content: space-evenly; }
+}
+@media (max-width: 350px) {
+  main nav { font-size: 11px; }
+}
