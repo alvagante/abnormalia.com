@@ -1,0 +1,90 @@
+---
+layout: null
+title: Kaleidoscope
+description: Press for a new fractal. Hold to evolve it. Release to keep it.
+experiment: true
+number: '008'
+interactive_preview: true
+preview: /experiments/kaleidoscope/kaleidoscope.js
+---
+<!doctype html>
+<html lang="en">
+<head>
+  {% include head.html %}
+  <link rel="stylesheet" href="../controls.css">
+  <link rel="stylesheet" href="kaleidoscope.css">
+  <script defer src="../fullscreen.js"></script>
+  <script defer src="kaleidoscope.js"></script>
+</head>
+<body class="home">
+  {% include header-home.html section="experiments" %}
+  <main>
+    <canvas id="kaleidoscope" aria-label="Press the canvas or Space for a new fractal. Hold to evolve it and release to freeze."></canvas>
+    <nav aria-label="Kaleidoscope controls">
+      <button id="fullscreen" type="button" aria-label="Fullscreen" aria-keyshortcuts="F" title="Fullscreen (F)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M2 6V2H6 M10 2H14V6 M14 10V14H10 M6 14H2V10"/>
+          <path d="M6 2V6H2 M14 6H10V2 M10 14V10H14 M2 10H6V14"/>
+        </svg> <kbd>F</kbd>
+      </button>
+      <button id="undo" type="button" disabled aria-label="Undo" aria-keyshortcuts="Meta+Z Control+Z" title="Undo (⌘Z or Ctrl+Z)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M6 2 2 6 6 10 M2 6H10A4 4 0 0 1 10 14H6"/>
+        </svg><span> Undo <kbd>⌘Z</kbd></span>
+      </button>
+      <button id="redo" type="button" disabled aria-label="Redo" aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z Control+Y" title="Redo (⌘⇧Z or Ctrl+Shift+Z)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M10 2 14 6 10 10 M14 6H6A4 4 0 0 0 6 14H10"/>
+        </svg><span> Redo <kbd>⌘⇧Z</kbd></span>
+      </button>
+      <button id="save" type="button" aria-label="Save PNG" aria-keyshortcuts="S" title="Save PNG (S)"><span>↓ </span>PNG <kbd>S</kbd></button>
+      <button id="reset" type="button" aria-keyshortcuts="R" title="Restore the opening fractal (R)"><span>↻ </span>Reset <kbd>R</kbd></button>
+      <details>
+        <summary aria-keyshortcuts="P" title="Settings (P)">Settings <kbd>P</kbd></summary>
+        <section aria-label="Kaleidoscope settings">
+          <label>Fractal
+            <select id="fractal">
+              <option>Mandelbrot</option>
+              <option>Julia</option>
+              <option>Burning Ship</option>
+              <option>Inversion</option>
+            </select>
+          </label>
+          <label>Kaleidoscope
+            <select id="mirrors">
+              <option>Mandala</option>
+              <option>Spiral</option>
+              <option>Pinwheel</option>
+              <option>Mosaic</option>
+            </select>
+          </label>
+          <label>Segments <output for="segments"></output>
+            <input id="segments" type="range" min="4" max="24" step="2" value="12">
+          </label>
+          <label>Zoom <output for="zoom"></output>
+            <input id="zoom" type="range" min="40" max="300" value="100">
+          </label>
+          <label>Evolution speed <output for="speed"></output>
+            <input id="speed" type="range" min="10" max="200" value="100">
+          </label>
+          <label>Next palette
+            <select id="theme">
+              <option>Acid</option>
+              <option>Infrared</option>
+              <option>Lagoon</option>
+              <option>Ultraviolet</option>
+              <option disabled>Custom</option>
+            </select>
+          </label>
+          <div id="swatches"></div>
+          <button id="defaults" type="button">Restore defaults</button>
+        </section>
+      </details>
+    </nav>
+    <header>
+      <h1>Kaleidoscope<span>.</span></h1>
+      <p>{{ page.description }}</p>
+    </header>
+  </main>
+</body>
+</html>

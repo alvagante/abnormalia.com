@@ -1,0 +1,22 @@
+main { background: #080516; }
+main header { top: max(52px, 9%); text-shadow: 0 2px 12px #080516, 0 0 24px #080516; }
+.home main h1 { font-size: min(13vw, 11cqh); }
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(#060318e8, #06031899 24%, transparent 52%);
+  pointer-events: none;
+  transition: opacity .4s;
+}
+main header { z-index: 1; }
+.playing main::before, main:fullscreen::before, main.expanded::before { opacity: 0; }
+main:fullscreen header, main.expanded header { display: none; }
+main nav { z-index: 2; background: #09051aba; border-radius: 12px; }
+section label:has(output) { display: grid; grid-template-columns: 1fr auto; gap: 0; margin-top: 10px; }
+output { color: #ffb187; }
+input[type=range] { grid-column: 1 / -1; width: 100%; }
+@media (max-width: 455px) {
+  main nav { width: 96%; justify-content: space-evenly; }
+}
