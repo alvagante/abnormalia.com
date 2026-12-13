@@ -1,0 +1,14 @@
+---
+title: Experiments
+description: A collection of interactive experiments in HTML, CSS and JavaScript.
+archive: experiments
+---
+<section class="hm-hero" aria-labelledby="archive-title">
+  <p class="hm-status"><span class="hm-blink" aria-hidden="true">●</span> fig.03 · browser playground</p>
+  <h1 id="archive-title">Experiments<span class="hm-dot">.</span></h1>
+  <p class="hm-deck">Small worlds built with HTML, CSS and JavaScript. Poke around.</p>
+</section>
+{% assign experiments = site.pages | where: "experiment", true | sort: "number" | reverse %}
+{% for item in experiments %}
+  {% include experiment.html item=item %}
+{% endfor %}

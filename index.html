@@ -5,6 +5,7 @@ home: true
 ---
 {% assign by_slug = site.data.ixens | group_by: "slug" %}
 {% assign iams = site.data.iams | sort: "born" %}
+{% assign experiments = site.pages | where: "experiment", true | sort: "number" | reverse %}
 {% assign ticker = "01000001 01001110 01001111 01001101 01000001 01001100 01011001 &nbsp;·&nbsp; SYSTEMS CONFESS &nbsp;·&nbsp; PEOPLE NARRATE THEMSELVES &nbsp;·&nbsp; IDEAS BECOME PLACES &nbsp;·&nbsp; COMPILED FRESH, DISCARDED &nbsp;·&nbsp; " %}
 
 <div class="hm-ticker" aria-hidden="true"><div class="hm-ticker-track"><span>{{ ticker }}</span><span>{{ ticker }}</span></div></div>
@@ -12,10 +13,11 @@ home: true
 <section class="hm-hero" aria-labelledby="home-title">
   <p class="hm-status"><span class="hm-blink" aria-hidden="true">●</span> recompiled on load: this index lives for one session</p>
   <h1 id="home-title">Abnormal <em>by design</em><span class="hm-dot">.</span></h1>
-  <p class="hm-deck">Systems confess. People narrate themselves. Ideas become places you can enter. Abnormalia has lived several incarnations, from an Amiga DiskMag to a social apparition, from experimental web projects to this AI slop with style, and now keeps two kinds of anomaly.</p>
+  <p class="hm-deck">Systems confess. People narrate themselves. Ideas become places you can enter. Abnormalia has lived several incarnations, from an Amiga DiskMag to a social apparition, from experimental web projects to this AI slop with style, and now keeps three kinds of anomaly.</p>
   <div class="hm-figs">
     <a href="#ixens"><span class="hm-figlabel">fig.01 · Ixens · {{ site.data.ixens.size }}</span><span class="hm-figtext">Technical entities speaking in first person.</span></a>
     <a href="#iam"><span class="hm-figlabel">fig.02 · I Am · {{ iams.size }}</span><span class="hm-figtext">Lives retold from inside the subject.</span></a>
+    <a href="#experiments"><span class="hm-figlabel">fig.03 · Experiments · {{ experiments.size }}</span><span class="hm-figtext">Small worlds you can touch.</span></a>
   </div>
 </section>
 
@@ -86,6 +88,14 @@ home: true
     <span class="hm-label hm-hover-label" data-default="hover a life to light its line">// hover a life to light its line</span>
     <span class="hm-label hm-stats">{{ iams.size }} lives · 1620 → 1980</span>
   </div>
+</section>
+
+<section id="experiments" class="hm-section" aria-labelledby="experiments-title">
+  <div class="hm-caption">
+    <h2 id="experiments-title">fig.03 &mdash; experiments · small worlds you can touch</h2>
+    <span class="hm-caption-r"><span class="hm-hide-s">html · css · javascript</span><a href="{{ '/experiments/' | relative_url }}" aria-label="View all experiments">All ↗</a></span>
+  </div>
+  {% include experiment.html item=experiments.first %}
 </section>
 
 <section class="hm-section">

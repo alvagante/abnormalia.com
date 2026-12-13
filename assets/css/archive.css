@@ -60,3 +60,7 @@ a:hover .ar-img .hm-c, a:focus-visible .ar-img .hm-c { opacity: 1; }
   .ar-img img, .ar-entry::before, .ar-open span { transition: none; }
   a:hover .ar-img img, a:focus-visible .ar-img img { transform: none; }
 }
+
+@media (max-width: 390px) {
+  .archive h1 { font-size: 13vw; }
+}

@@ -1,8 +1,9 @@
 <header class="hm-header">
-  <a class="hm-brand" href="{{ '/' | relative_url }}"><span>abnormalia</span><span class="hm-sub">// {{ page.archive | default: "index" | replace: "iam", "i am" }}</span></a>
+  <a class="hm-brand" href="{{ '/' | relative_url }}"><span>abnormalia</span><span class="hm-sub">// {{ page.archive | default: include.section | default: "index" | replace: "iam", "i am" }}</span></a>
   <nav class="hm-nav" aria-label="Primary">
     <a {% if page.home or page.archive == "ixens" %}class="on" {% endif %}{% if page.archive == "ixens" %}aria-current="page" {% endif %}href="{{ '/ixen/' | relative_url }}">Ixens</a>
     <a {% if page.home or page.archive == "iam" %}class="on" {% endif %}{% if page.archive == "iam" %}aria-current="page" {% endif %}href="{{ '/iam/' | relative_url }}">I Am</a>
+    <a {% if page.archive == "experiments" or include.section == "experiments" %}class="on" {% endif %}{% if page.archive == "experiments" %}aria-current="page" {% endif %}href="{{ '/experiments/' | relative_url }}">Experiments</a>
     <a href="{{ '/i-xen/' | relative_url }}">Origin</a>
     <a href="https://lab42.it">Lab42</a>
   </nav>

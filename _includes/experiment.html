@@ -1,0 +1,6 @@
+<div class="experiment">
+  {% if include.item.preview %}<canvas aria-hidden="true"{% if include.item.interactive_preview %} data-interactive{% endif %}></canvas>
+  <script defer src="{{ include.item.preview | relative_url }}"></script>{% endif %}
+  <a href="{{ include.item.url | relative_url }}">№ {{ include.item.number }} · {{ include.item.title }} ↗</a>
+  <small>{{ include.item.description }}</small>
+</div>

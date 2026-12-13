@@ -92,7 +92,7 @@ a:focus-visible {
 }
 
 .site-nav {
-  display: flex;
+  display: flex; flex-wrap: wrap;
   gap: clamp(1rem, 3vw, 2rem);
   font-family: var(--mono);
   font-size: 0.75rem;
