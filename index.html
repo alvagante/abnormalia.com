@@ -95,7 +95,11 @@ home: true
     <h2 id="experiments-title">fig.03 &mdash; experiments · small worlds you can touch</h2>
     <span class="hm-caption-r"><span class="hm-hide-s">html · css · javascript</span><a href="{{ '/experiments/' | relative_url }}" aria-label="View all experiments">All ↗</a></span>
   </div>
-  {% include experiment.html item=experiments.first %}
+  <div class="hm-experiments">
+    {% for item in experiments %}
+      {% include experiment.html item=item %}
+    {% endfor %}
+  </div>
 </section>
 
 <section class="hm-section">

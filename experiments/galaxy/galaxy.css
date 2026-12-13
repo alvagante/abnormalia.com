@@ -1,0 +1,11 @@
+main { background: #050611; }
+main header { top: max(52px, 8%); text-shadow: 0 2px 14px #050611; }
+.home main h1 { font-size: min(16vw, 11cqh); }
+main:fullscreen header, main.expanded header { display: none; }
+@media (max-width: 455px) {
+  main nav { width: 96%; justify-content: space-evenly; }
+  button { min-width: 36px; }
+}
+section label:has(output) { display: grid; grid-template-columns: 1fr auto; gap: 0; margin-top: 12px; }
+output { color: #ffb187; }
+input[type=range] { grid-column: 1 / -1; width: 100%; }

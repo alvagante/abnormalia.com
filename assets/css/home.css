@@ -95,6 +95,8 @@ body.home {
 .hm-bar.lit { background: var(--hm-accent); }
 .hm-lead.lit { border-color: var(--hm-accent); }
 
+.hm-experiments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.hm-experiments .experiment { padding: clamp(20px, 2.5vw, 36px); font-size: clamp(28px, 3.5vw, 48px); }
 .experiment {
   display: flex;
   flex-direction: column;
@@ -129,6 +131,7 @@ body.home {
 .hm-footer a:hover { color: var(--hm-accent-text); }
 
 @media (max-width: 760px) {
+  .hm-experiments { grid-template-columns: 1fr; }
   .hm-graph { display: flex; flex-direction: column; gap: 14px; min-height: 0; padding: 44px 14px; }
   .hm-node, .hm-node-iam { position: static; transform: none; width: auto; }
   .hm-c, .hm-axis, .hm-ticks, .hm-gap, .hm-gaplabel, .hm-bar, .hm-lead, .hm-label, .hm-graph canvas { display: none; }

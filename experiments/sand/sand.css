@@ -1,30 +1,5 @@
-body.home {
-  height: 100dvh;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-}
-main {
-  position: relative;
-  container-type: size;
-  overflow: hidden;
-  background: #0c0b16;
-  color: #fff6e8;
-  font: 13px/1.6 ui-monospace, monospace;
-}
-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-  cursor: crosshair;
-}
-main.expanded { position: fixed; inset: 0; z-index: 1; }
-#fullscreen { min-width: 44px; }
-button svg { vertical-align: middle; }
 #eraser svg { margin-right: 6px; }
 #eraser[aria-pressed=true] { color: #ffb187; background: #ff996c26; border-radius: 8px; }
-kbd { font: inherit; border: 1px solid #fff6; border-radius: 4px; padding: 1px 4px; }
 #brush-ring {
   position: absolute;
   pointer-events: none;
@@ -34,111 +9,8 @@ kbd { font: inherit; border: 1px solid #fff6; border-radius: 4px; padding: 1px 4
   box-shadow: 0 0 0 1px #0009;
   background: #fff1;
 }
-#pause:not(.paused) path:last-child, #pause.paused path:first-child,
-#fullscreen:not(.active) path:last-child, #fullscreen.active path:first-child { display: none; }
-main nav {
-  z-index: 1;
-  position: absolute;
-  top: 12px;
-  right: 2vw;
-  display: flex;
-  align-items: flex-start;
-}
-main nav.tucked:not(:has(:focus-visible)) {
-  opacity: 0;
-  pointer-events: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  main nav { transition: opacity .16s; }
-}
-button, summary {
-  padding: 12px;
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-decoration: none;
-  text-shadow: 0 1px 5px #090718;
-}
-button:hover, summary:hover, h1 span { color: #ff9466; }
-main header {
-  position: absolute;
-  top: max(48px, 13%);
-  width: 100%;
-  text-align: center;
-  pointer-events: none;
-  transition: opacity .55s;
-}
-.home main h1 {
-  max-width: none;
-  font: italic 400 min(16vw, 15cqh)/1 Georgia, serif;
-  color: inherit;
-  text-transform: none;
-  letter-spacing: -.06em;
-  margin: 0;
-}
-p { margin: 1em auto; width: min(85%, 34ch); }
-.playing main header { opacity: 0; }
-@container (height < 470px) { p { display: none; } }
-@media (prefers-reduced-motion: reduce) { main header { transition: none; } }
-summary { list-style: none; }
-summary::-webkit-details-marker { display: none; }
-summary::before {
-  content: "";
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  margin-right: 7px;
-  vertical-align: middle;
-  border-radius: 50%;
-  background: conic-gradient(#ffc16c, #fa537a, #864fff, #39d6dd, #ffc16c);
-}
-details[open] summary { color: #ffb187; }
-section {
-  position: absolute;
-  right: 0;
-  top: 100%;
-  width: min(310px, 96vw);
-  max-height: calc(100cqh - 70px);
-  overflow: auto;
-  padding: 18px;
-  border-radius: 16px;
-  background: #171522f5;
-  border: 1px solid #ffffff24;
-  box-shadow: 0 16px 48px #0005;
-  color-scheme: dark;
-  accent-color: #ff996c;
-}
-label { display: flex; align-items: center; gap: 8px; min-height: 41px; }
-select, input[type=range] { margin-left: auto; width: 55%; }
-select { font: inherit; padding: 5px; background: #302c40; border: 0; border-radius: 6px; }
-#swatches { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 10px 0; }
-input[type=color] {
-  width: 100%;
-  height: 29px;
-  padding: 0;
-  border: none;
-  border-radius: 6px;
-  overflow: hidden;
-  cursor: pointer;
-}
-input::-webkit-color-swatch-wrapper { padding: 0; }
-input::-webkit-color-swatch { border: none; }
 #ink { width: 29px; }
-#defaults { width: 100%; margin-top: 8px; border-top: 1px solid #ffffff24; padding-bottom: 0; }
-button:disabled { opacity: .4; cursor: default; }
-@media (max-width: 1000px) {
-  kbd { display: none; }
-}
 @media (max-width: 690px) {
-  #undo span, #redo span, #eraser span { display: none; }
+  #eraser span { display: none; }
   #eraser svg { margin: 0; }
-  button, summary { padding-inline: 7px; }
-}
-@media (max-width: 455px) {
-  main nav { font-size: 12px; }
-  #save span, #reset span, summary::before { display: none; }
-  button, summary { padding-inline: 3px; }
-  #fullscreen { min-width: 34px; }
 }
