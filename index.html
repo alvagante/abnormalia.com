@@ -5,7 +5,7 @@ home: true
 ---
 {% assign by_slug = site.data.ixens | group_by: "slug" %}
 {% assign iams = site.data.iams | sort: "born" %}
-{% assign experiments = site.pages | where: "experiment", true | sort: "number" | reverse %}
+{% assign experiments = site.pages | where: "experiment", true | sort: "number" %}
 {% assign ticker = "01000001 01001110 01001111 01001101 01000001 01001100 01011001 &nbsp;·&nbsp; SYSTEMS CONFESS &nbsp;·&nbsp; PEOPLE NARRATE THEMSELVES &nbsp;·&nbsp; IDEAS BECOME PLACES &nbsp;·&nbsp; COMPILED FRESH, DISCARDED &nbsp;·&nbsp; " %}
 
 <div class="hm-ticker" aria-hidden="true"><div class="hm-ticker-track"><span>{{ ticker }}</span><span>{{ ticker }}</span></div></div>

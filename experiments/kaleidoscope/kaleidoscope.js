@@ -52,12 +52,17 @@
     const unit = 200/(Math.min(w,h)*zoom);
     const julia = fractal === 'Julia', ship = fractal === 'Burning Ship';
     const inversion = fractal === 'Inversion';
-    const mosaic = mirrors === 'Mosaic', spiral = mirrors === 'Spiral', pinwheel = mirrors === 'Pinwheel';
+    const mosaic = segments >= 3 && mirrors === 'Mosaic', spiral = mirrors === 'Spiral', pinwheel = mirrors === 'Pinwheel';
     const data = image.data;
     const hue = 1024*(seed*.26+phase*.055);
-    // Even sector counts give half-turn symmetry, including the mirrored tile grid.
-    for (let j = 0; j < h/2; j++) {
-      for (let i = 0; i < w; i++) {
+    // Odd counts lack half-turn symmetry. Two segments reflect across the vertical axis.
+    const mirror = segments === 2;
+    const halfTurn = segments > 2 && segments % 2 === 0;
+    const rows = halfTurn ? h/2 : h;
+    const columns = mirror ? w/2 : w;
+    const pixels = new Uint32Array(data.buffer);
+    for (let j = 0; j < rows; j++) {
+      for (let i = 0; i < columns; i++) {
         let x = (i+.5-w/2)*unit, y = (j+.5-h/2)*unit;
         if (mosaic) {
           x = x*2.35;
@@ -66,13 +71,16 @@
           y = (y-2*Math.floor((y+1)/2));
         }
         const radius = Math.sqrt(x*x+y*y);
-        let a = Math.atan2(y,x)+spin;
-        if (spiral) a += 1.32*Math.log(1+radius*2);
-        a -= step*Math.floor(a/step);
-        a = pinwheel ? a-step/2 : Math.abs(a-step/2);
-        // Repeat the radial domain smoothly so wide screens retain detail at the edges.
-        const u = Math.sin(radius*2.55-1.42+.24*Math.cos(phase*.4+seed))*1.12;
-        const v = radius*Math.sin(a)*Math.sqrt(segments)*1.12;
+        let u = x, v = y;
+        if (segments >= 3) {
+          let a = Math.atan2(y,x)+spin;
+          if (spiral) a += 1.32*Math.log(1+radius*2);
+          a -= step*Math.floor(a/step);
+          a = pinwheel ? a-step/2 : Math.abs(a-step/2);
+          // Repeat the radial domain smoothly so wide screens retain detail at the edges.
+          u = Math.sin(radius*2.55-1.42+.24*Math.cos(phase*.4+seed))*1.12;
+          v = radius*Math.sin(a)*Math.sqrt(segments)*1.12;
+        }
         const rx = u*cos-v*sin, ry = u*sin+v*cos;
         let zx = julia ? rx : 0, zy = julia ? ry : 0;
         const real = julia ? cx : rx-(ship ? .72 : .5);
@@ -110,11 +118,13 @@
         const index = ((hue+smooth*71+edge*410+radius*115+orbit*11)&1023)*3;
         const shine = edge**7*145;
         const light = .028 + edge*edge*1.85 + .15*(1+Math.sin(orbit*2.4+radius*12))*edge;
-        const p = (j*w+i)*4, q = data.length-4-p;
-        data[p] = data[q] = 4+ramp[index]*light+shine;
-        data[p+1] = data[q+1] = 2+ramp[index+1]*light+shine;
-        data[p+2] = data[q+2] = 14+ramp[index+2]*light+shine;
-        data[p+3] = data[q+3] = 255;
+        const k = j*w+i, p = k*4;
+        data[p] = 4+ramp[index]*light+shine;
+        data[p+1] = 2+ramp[index+1]*light+shine;
+        data[p+2] = 14+ramp[index+2]*light+shine;
+        data[p+3] = 255;
+        if (halfTurn) pixels[pixels.length-1-k] = pixels[k];
+        else if (mirror) pixels[j*w+w-1-i] = pixels[k];
       }
     }
     ctx.putImageData(image, 0, 0);
@@ -211,8 +221,11 @@
 
   function updateControls() {
     for (const id of ['fractal', 'mirrors', 'segments', 'zoom']) get(id).value = state[id];
+    get('mirrors').disabled = state.segments < 3;
     for (const slider of panel.querySelectorAll('input[type=range]')) {
-      slider.previousElementSibling.value = slider.value + (slider.id === 'segments' ? '' : '%');
+      slider.previousElementSibling.value = slider.id === 'segments'
+        ? ({1: '1 · Original', 2: '2 · Mirror'}[state.segments] || slider.value)
+        : slider.value + '%';
     }
   }
   updateControls();

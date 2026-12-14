@@ -1,0 +1,59 @@
+main { background: #070a19; }
+main header { top: max(54px, 8%); text-shadow: 0 2px 12px #070a19; }
+.home main h1 { font-size: min(14vw, 10cqh); }
+main:fullscreen header, main.expanded header { display: none; }
+main nav { z-index: 3; background: #080c1dbd; border-radius: 12px; }
+#dock, #palette, #readout { display: flex; align-items: center; gap: 8px; }
+#dock {
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 12px;
+  background: #101629ed;
+  border: 1px solid #ffffff25;
+  border-radius: 16px;
+  color-scheme: dark;
+}
+#palette button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  touch-action: none;
+  border-radius: 50%;
+  border: 1px solid var(--atom);
+  background: color-mix(in srgb, var(--atom) 17%, transparent);
+  color: var(--atom);
+  font-weight: bold;
+  cursor: grab;
+}
+#palette button:hover { box-shadow: 0 0 12px var(--atom); }
+#view { width: 172px; padding: 8px; }
+#readout {
+  flex-direction: column;
+  position: absolute;
+  width: 100%;
+  bottom: 94px;
+  gap: 1px;
+  text-shadow: 0 1px 5px #000;
+  pointer-events: none;
+}
+#formula { font-size: 15px; }
+#readout small { color: #b6bed6; }
+#legend { color: #72ebff; }
+#legend span { color: #ff9774; }
+main nav.tucked:not(:has(:focus-visible)) ~ #dock:not(:focus-within),
+main nav.tucked ~ #readout { opacity: 0; pointer-events: none; }
+#height-value, #motion-value { margin-left: auto; }
+label:has(output) { flex-wrap: wrap; margin-block: 8px; }
+#height, #motion { width: 100%; }
+input[type=checkbox] { margin-left: auto; }
+section p { width: 100%; font-size: 12px; color: #c9cce0; }
+@media (max-width: 560px) {
+  #dock { width: min(96%, 340px); flex-wrap: wrap; justify-content: center; padding: 8px; }
+  #palette { gap: 6px; }
+  #remove { padding: 6px; }
+  #view { width: 100%; }
+  #readout { bottom: 128px; }
+}
+@container (height < 500px) { #readout, main header { display: none; } }

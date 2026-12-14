@@ -8,7 +8,7 @@ archive: experiments
   <h1 id="archive-title">Experiments<span class="hm-dot">.</span></h1>
   <p class="hm-deck">Small worlds built with HTML, CSS and JavaScript. Poke around.</p>
 </section>
-{% assign experiments = site.pages | where: "experiment", true | sort: "number" | reverse %}
+{% assign experiments = site.pages | where: "experiment", true | sort: "number" %}
 {% for item in experiments %}
   {% include experiment.html item=item %}
 {% endfor %}
