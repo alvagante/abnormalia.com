@@ -75,7 +75,7 @@ home: true
         <span class="hm-tick" style="left:{{ pct | round: 2 }}%"></span><span class="hm-tickl" style="left:{{ pct | round: 2 }}%">{{ year }}</span>
       {% endif %}{% endfor %}
     </div>
-    {% assign gap_from = iams[0].died %}{% assign gap_to = iams[1].born %}
+    {% assign gap_from = iams[1].died %}{% assign gap_to = iams[2].born %}
     {% assign gl = gap_from | minus: 1620 | times: 100.0 | divided_by: 360 %}
     {% assign gw = gap_to | minus: gap_from | times: 100.0 | divided_by: 360 %}
     {% assign gm = gw | divided_by: 2 | plus: gl %}
