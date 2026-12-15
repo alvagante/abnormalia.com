@@ -121,7 +121,8 @@ headerContent: |-
     <a href="/iam/" style="font-weight:bold;text-decoration:none;">I Am</a>
   </nav>
 footerContent: |-
-  <p style="margin:0;font-family:'Courier New',Courier,monospace;font-size:.8rem;">abnormalia.com &mdash; Lab42 Srl &mdash; <a href="/privacy/">Privacy</a> &middot; <a href="/cookies/">Cookies</a></p>
+  <style>.iam-content{padding-bottom:2rem}.iam-extra-footer{margin-top:1.5rem;padding-top:.7rem}.iam-provenance{margin-top:1rem;padding-top:.6rem}</style>
+  <p style="margin:0;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:.8rem;"><a href="https://abnormalia.com" aria-label="abnormalia" style="display:inline-flex;"><img src="/assets/img/logo.png" alt="abnormalia" style="height:1.4rem;width:auto;display:block;"></a><span>abnormalia.com &mdash; Lab42 Srl &mdash; <a href="/privacy/">Privacy</a> &middot; <a href="/cookies/">Cookies</a></span></p>
 brandingLink: https://abnormalia.com
 brandingName: abnormalia
-brandingLogo: assets/img/logo.png
+brandingLogo: /assets/img/logo.png

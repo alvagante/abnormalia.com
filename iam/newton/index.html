@@ -75,7 +75,7 @@ body {
   padding: 0.28rem 0.4rem;
 }
 .iam-content {
-  padding: 3rem 3.5rem 8rem 3rem;
+  padding: 3rem 3.5rem 2rem 3rem;
   max-width: 740px;
 }
 
@@ -179,7 +179,29 @@ button.iam-drawer-trigger {
   text-transform: uppercase; padding: 0.28rem 0.7rem;
 }
 button.iam-drawer-trigger:hover { background: var(--accent); color: #fff; }
-figure.iam-facet-card { display: none; }
+.iam-content { --card-w: clamp(150px, 15vw, 300px); }
+.iam-facet { position: relative; }
+figure.iam-facet-card {
+  display: block; position: absolute; top: 1rem; left: calc(100% + 1.5rem);
+  width: var(--card-w); margin: 0;
+}
+figure.iam-facet-card img {
+  width: 100%; display: block; cursor: zoom-in; border-radius: 6px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.18);
+}
+figure.iam-facet-card figcaption {
+  font-family: system-ui, sans-serif; font-size: 0.68rem; color: var(--dim);
+  margin-top: 0.3rem; font-style: italic; text-align: center;
+}
+/* third column: cards sit to the right of the text column, beside their facet */
+.iam-content { max-width: calc(740px + var(--card-w) + 2.5rem); padding-right: calc(3.5rem + var(--card-w) + 2.5rem); }
+@media (max-width: 1150px) {
+  .iam-content { max-width: 740px; padding-right: 3.5rem; }
+  figure.iam-facet-card { position: static; width: min(170px, 50%); margin: 0.6rem auto; }
+}
+@media (max-width: 860px) {
+  .iam-content { padding-right: 1.4rem; }
+}
 
 /* ── Key Works ── */
 ul.iam-works { list-style: none; margin: 0; padding: 0; }
@@ -387,13 +409,13 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
   margin: 0 0 1.6rem; padding: 0.8rem 0;
 }
 .iam-extra-footer {
-  clear: both; border-top: 1px solid var(--rule); margin: 3rem 0 0;
-  padding-top: 0.9rem; font-size: 0.85rem; color: var(--dim);
+  clear: both; border-top: 1px solid var(--rule); margin: 1.5rem 0 0;
+  padding-top: 0.7rem; font-size: 0.85rem; color: var(--dim);
 }
 
 /* ── Provenance footer ── */
 .iam-provenance {
-  clear: both; margin: 4rem 0 0; padding-top: 0.8rem;
+  clear: both; margin: 1rem 0 0; padding-top: 0.6rem;
   border-top: 1px solid var(--rule);
   font-family: system-ui, sans-serif; font-size: 0.68rem;
   color: var(--dim); text-align: center;
@@ -429,7 +451,7 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
   }
   .iam-toc-link.is-active { border-bottom-color: var(--accent); border-left-color: transparent; }
   .iam-toc-divider, .iam-version-block { display: none; }
-  .iam-content { padding: 2rem 1.4rem 6rem; }
+  .iam-content { padding: 2rem 1.4rem 2rem; }
   .iam-portrait { width: min(160px, 40%); }
   .iam-name { font-size: clamp(2.2rem, 7vw, 3.2rem); }
   .iam-ai-voices-wrapper { margin: 0 -1.4rem; padding: 1rem 1.4rem 0.4rem; }
@@ -794,10 +816,9 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
 </section>
 
 <footer class="iam-extra-footer">
-<p style="margin:0;font-family:'Courier New',Courier,monospace;font-size:.8rem;">abnormalia.com &mdash; Lab42 Srl &mdash; <a href="/privacy/">Privacy</a> &middot; <a href="/cookies/">Cookies</a></p>
+<p style="margin:0;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:.8rem;"><a href="https://abnormalia.com" aria-label="abnormalia" style="display:inline-flex;"><img src="/assets/img/logo.png" alt="abnormalia" style="height:1.4rem;width:auto;display:block;"></a><span>abnormalia.com &mdash; Lab42 Srl &mdash; <a href="/privacy/">Privacy</a> &middot; <a href="/cookies/">Cookies</a></span></p>
 </footer>
 
-<footer class="iam-brand-footer"><a href="https://abnormalia.com"><img src="assets/img/logo.png" alt="abnormalia"></a></footer>
 <footer class="iam-provenance"><a href="https://swamp-club.com/extensions/@alvagante/content-iam" target="_blank" rel="noopener noreferrer">Generated with Swamp extension @alvagante/content-iam</a><div class="iam-provenance-meta"><span>fieldnotes</span><span>subject type: real</span></div></footer>
 </div>
 </div>
@@ -907,7 +928,7 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
     if(cardsBtn){ openCardPopup(); return; }
     // Lightbox
     var zoomImg=e.target.closest?e.target.closest(
-      'figure.iam-facet-img img, figure.iam-portrait img, .iam-influence-section img'
+      'figure.iam-facet-img img, figure.iam-facet-card img, figure.iam-portrait img, .iam-influence-section img'
     ):null;
     if(zoomImg&&!e.target.closest('.iam-drawer')){
       var box=document.createElement('div');

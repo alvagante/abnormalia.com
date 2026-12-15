@@ -1,0 +1,164 @@
+# Input file for: swamp workflow run generate-iams --input-file workflows/iams/volta.yaml
+#
+# Workflow DAG: prepare -> (media || music || influence-map || timeline) -> track-manifest -> page -> register
+
+# -- Subject -------------------------------------------------------------------
+subject: "Alessandro Volta"
+subjectType: real
+wikipediaTitle: "Alessandro Volta"
+sourceMode: both
+facts: |
+  I am born in Como, in the Duchy of Milan, on 18 February 1745. I study
+  largely by myself and by correspondence, and I teach physics at the Royal
+  School in Como from 1774. In 1775 I invent the electrophorus, a device for
+  producing and carrying static charge. In 1776 I discover and isolate methane
+  in the marshes of Lake Maggiore. In 1778 I become professor of experimental
+  physics at the University of Pavia, where I remain for decades.
+  I quarrel with Luigi Galvani over "animal electricity": Galvani sees the
+  twitching of frog legs as electricity native to the animal; I argue that the
+  contact of two different metals is the cause. In 1799-1800 I build the voltaic
+  pile, a stack of zinc and silver discs separated by brine-soaked cloth, the
+  first source of steady electric current, and describe it in a letter to Joseph
+  Banks of the Royal Society. In 1801 I demonstrate it in Paris before Napoleon
+  Bonaparte, who makes me a count and a senator of the Kingdom of Italy. I also
+  work on gases, capacitance and the eudiometer. I retire in 1819 and die at
+  Como on 5 March 1827. The unit of electric potential, the volt, bears my name.
+details: |
+  I speak only in first person singular and present tense. I never describe
+  myself from outside. My voice is practical, courteous, experimental, proud of
+  instruments that work: I trust what I can build and repeat. I disagree with
+  Galvani without contempt and credit what he truly found. Hold together the
+  provincial Como origins, the Pavia laboratory, the Napoleonic honours, and the
+  plain astonishment of a current that does not stop.
+description: "Alessandro Volta speaks in first person present tense: the electrophorus, marsh gas, the quarrel with Galvani, and the pile that makes electricity flow."
+slug: volta
+
+# -- Narrative -----------------------------------------------------------------
+title: "I Am the Pile"
+persona: fieldnotes
+outputLength: long
+iamModel: claude-opus-4-8
+
+# -- Subject metadata (shown in masthead strip) --------------------------------
+metaBorn: "18 February 1745"
+metaDied: "5 March 1827"
+metaNationality: "Italian"
+metaEra: "Enlightenment and Napoleonic era"
+metaDomain: "Physics, electricity, chemistry"
+
+# -- Facets --------------------------------------------------------------------
+facets:
+  - name: Como and the Electrophorus
+    imageFilename: facet-como-electrophorus.png
+    cardFilename: facet-card-como-electrophorus.png
+    details: >-
+      I begin in Como, self-taught, writing to the great names of European
+      physics. In 1775 I build the electrophorus: a resin cake, a metal plate,
+      and charge that can be renewed again and again by hand.
+    imagePrompt: >-
+      A young Alessandro Volta in an eighteenth-century Como workshop beside
+      Lake Como, holding a metal plate over a resin disc, the electrophorus,
+      small sparks, letters and instruments on the table, pencil-bw editorial
+      biography illustration, transparent background.
+
+  - name: Marsh Fire
+    imageFilename: facet-marsh-gas.png
+    cardFilename: facet-card-marsh-gas.png
+    details: >-
+      In 1776, at Lake Maggiore, I stir the mud and collect the gas that rises.
+      It burns. I isolate methane and ignite it with an electric spark in a
+      closed vessel, a pistol that fires on marsh air.
+    imagePrompt: >-
+      Alessandro Volta at a reedy marsh shore of Lake Maggiore stirring mud with
+      a stick, collecting bubbling gas in an inverted glass jar, a small blue
+      flame and an electric spark pistol beside him, pencil-bw editorial
+      biography illustration, transparent background.
+
+  - name: Galvani's Frog
+    imageFilename: facet-galvani-frog.png
+    cardFilename: facet-card-galvani-frog.png
+    details: >-
+      Galvani's frog legs twitch and he calls it animal electricity. I answer
+      that the twitch comes from two different metals touching moist tissue. The
+      frog is only the detector. We are both right about something.
+    imagePrompt: >-
+      A frog leg on a table touched by two different metal rods, an eighteenth
+      century laboratory split between two debating scientists in period dress,
+      one holding a bimetallic arc, pencil-bw editorial biography illustration,
+      transparent background.
+
+  - name: The Pile
+    imageFilename: facet-voltaic-pile.png
+    cardFilename: facet-card-voltaic-pile.png
+    details: >-
+      I stack silver and zinc discs with brine-soaked cloth between them, and
+      the stack gives a current that does not run out. In 1800 I write to the
+      Royal Society; in 1801 I show it to Napoleon in Paris.
+    imagePrompt: >-
+      A tall voltaic pile of alternating silver and zinc discs with damp cloth
+      layers, wires leading to a small glowing spark, Napoleon-era Paris salon
+      with onlookers in the background, pencil-bw editorial biography
+      illustration, transparent background.
+
+# -- Portrait ------------------------------------------------------------------
+portraitPrompt: >-
+  A portrait of Alessandro Volta in later life: Napoleonic-era formal coat with
+  a high collar, thoughtful alert face, grey hair, a voltaic pile on the table
+  beside him. Pencil-bw, transparent background. Editorial biography portrait
+  style.
+portraitFilename: portrait.png
+
+# -- Images --------------------------------------------------------------------
+imageStyle: pencil-bw
+imageBackground: opaque
+imageModel: gpt-image-2
+imageSize: 1024x1024
+imageQuality: high
+
+# -- Cards ---------------------------------------------------------------------
+cardStyle: iam-portrait
+
+# -- Influence map -------------------------------------------------------------
+influenceMapStyle: clean
+influenceMapModel: gpt-image-2
+influenceMapBackground: opaque
+influenceMapPrompt: >-
+  Alessandro Volta's intellectual influences and scientific network: Benjamin
+  Franklin, Giambattista Beccaria, Joseph Priestley, Antoine Lavoisier, Luigi
+  Galvani, Lazzaro Spallanzani, the University of Pavia, the Royal Society, and
+  Napoleon Bonaparte. Place Volta at center. Show his later influence on
+  Humphry Davy, Michael Faraday, electrochemistry, batteries, telegraphy, and
+  the SI unit volt. Make the Galvani dispute a contested side branch.
+
+# -- Music ---------------------------------------------------------------------
+musicGenre: "Italian classical-era chamber music, fortepiano, strings, light percussion, bright staccato sparks"
+musicMood: "curious, bright, courteous, electric, astonished"
+musicModel: unsloth
+musicInstrumental: false
+sunoVersion: chirp-v4-5
+unslothDurationS: 120
+
+# -- Regeneration flags (images already generated; keep them) ------------------
+regenerate:
+  portrait: false
+  facetImages: false
+  facetCards: false
+  influenceMap: false
+  music: true
+
+# -- Site branding -------------------------------------------------------------
+credits: alvagante
+versionOutput: false
+headerContent: |-
+  <nav aria-label="Site" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:'Courier New',Courier,monospace;font-size:.85rem;">
+    <a href="/" aria-label="abnormalia" style="display:inline-flex;align-items:center;text-decoration:none;">
+      <img src="/assets/img/logo.png" alt="abnormalia" style="height:2.5rem;width:auto;display:block;">
+    </a>
+    <a href="/iam/" style="font-weight:bold;text-decoration:none;">I Am</a>
+  </nav>
+footerContent: |-
+  <style>.iam-content{padding-bottom:2rem}.iam-extra-footer{margin-top:1.5rem;padding-top:.7rem}.iam-provenance{margin-top:1rem;padding-top:.6rem}</style>
+  <p style="margin:0;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:.8rem;"><a href="https://abnormalia.com" aria-label="abnormalia" style="display:inline-flex;"><img src="/assets/img/logo.png" alt="abnormalia" style="height:1.4rem;width:auto;display:block;"></a><span>abnormalia.com &mdash; Lab42 Srl &mdash; <a href="/privacy/">Privacy</a> &middot; <a href="/cookies/">Cookies</a></span></p>
+brandingLink: https://abnormalia.com
+brandingName: abnormalia
+brandingLogo: /assets/img/logo.png

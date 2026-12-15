@@ -121,6 +121,15 @@ inputs:
     sunoVersion:
       type: string
       default: "chirp-v4-5"
+    unslothBaseUrl:
+      type: string
+      default: "http://10.42.100.10:8888"
+    unslothModel:
+      type: string
+      default: ""
+    unslothDurationS:
+      type: number
+      default: 0
     musicProvider:
       type: string
       enum:
@@ -300,6 +309,10 @@ jobs:
           methodName: generatePlaylist
           inputs:
             apiKey: ${{ vault.get(onemin-keys, API_KEY) }}
+            unslothApiKey: ${{ vault.get(unsloth-keys, unsloth-key) }}
+            unslothBaseUrl: ${{ inputs.unslothBaseUrl }}
+            unslothModel: ${{ inputs.unslothModel }}
+            unslothDurationS: ${{ inputs.unslothDurationS }}
             anthropicApiKey: ${{ vault.get(anthropic-keys, api-key) }}
             topic: ${{ inputs.subject }}
             title: ${{ inputs.title }}
@@ -528,7 +541,7 @@ jobs:
             outputDir: ${{ 'iam/' + inputs.slug }}
             versionOutput: false
             musicTracks: ${{ data.latest('iam-' + inputs.slug, 'tracks').attributes.tracks }}
-            branding: "${{ {'logo': inputs.brandingLogo, 'name': inputs.brandingName, 'link': inputs.brandingLink} }}"
+            branding: "${{ {'logo': '', 'name': '', 'link': ''} }}"
         dependsOn: []
         weight: 0
         allowFailure: false
@@ -567,7 +580,7 @@ jobs:
             outputDir: ${{ 'iam/' + inputs.slug }}
             versionOutput: false
             musicTracks: ${{ data.latest('iam-' + inputs.slug, 'tracks').attributes.tracks }}
-            branding: "${{ {'logo': inputs.brandingLogo, 'name': inputs.brandingName, 'link': inputs.brandingLink} }}"
+            branding: "${{ {'logo': '', 'name': '', 'link': ''} }}"
         dependsOn: []
         weight: 0
         allowFailure: false

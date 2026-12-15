@@ -6,6 +6,12 @@
 #   title       — stylized page title (may differ from subject name)
 #   date        — ISO 8601 date of generation
 #   description — one or two sentence teaser shown in the archive list
+- slug: volta
+  subject: Alessandro Volta
+  title: I Am the Pile
+  date: "2026-12-15"
+  description: >-
+    Alessandro Volta speaks in first person present tense: the electrophorus, marsh gas, the quarrel with Galvani, and the pile that makes electricity flow.
 - slug: newton
   born: 1642
   died: 1727
