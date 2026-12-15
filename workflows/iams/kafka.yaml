@@ -31,7 +31,6 @@ metaDomain: "Fiction, Modernist literature"
 facets:
   - name: The Trial
     imageFilename: facet-trial.png
-    cardFilename: facet-card-trial.png
     details: >-
       Focus on the biographical parallel with the first broken engagement to Felice Bauer.
       Written in a burst in summer 1914. Josef K is arrested without charge.
@@ -42,7 +41,6 @@ facets:
 
   - name: The Letter to His Father
     imageFilename: facet-letter.png
-    cardFilename: facet-card-letter.png
     details: >-
       45 pages, never sent. The longest sustained act of filial accusation
       in German literature. Hermann Kafka read a summary. His reaction: he was not wrong.
@@ -52,7 +50,6 @@ facets:
 
   - name: Prague and the Bureau
     imageFilename: facet-bureau.png
-    cardFilename: facet-card-bureau.png
     details: >-
       Insurance clerk by day. Kafka's insurance work was not incidental — it shaped
       everything he understood about bureaucracy and the body. He invented worker safety
@@ -63,7 +60,6 @@ facets:
 
   - name: The Burning
     imageFilename: facet-burning.png
-    cardFilename: facet-card-burning.png
     details: >-
       The instruction to destroy. The act of writing knowing it would not survive.
       The specific horror of being preserved against your will.
@@ -84,9 +80,6 @@ imageModel: gpt-image-2
 imageSize: 1024x1024
 imageQuality: high
 
-# ── Cards ─────────────────────────────────────────────────────────────────────
-cardStyle: iam-portrait
-
 # ── Influence map ──────────────────────────────────────────────────────────────
 influenceMapStyle: clean
 influenceMapModel: gpt-image-2
@@ -106,7 +99,6 @@ sunoVersion: chirp-v4-5
 regenerate:
   portrait: false
   facetImages: false
-  facetCards: false
   influenceMap: false
   music: false
 

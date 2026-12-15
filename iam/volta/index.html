@@ -52,16 +52,6 @@ body {
 .iam-toc-link:hover, .iam-toc-link.is-active {
   color: var(--accent); border-left-color: var(--accent);
 }
-.iam-toc-divider { height: 1px; background: var(--rule); margin: 0.9rem 0 0.8rem; }
-.iam-toc-cards-btn {
-  display: block; width: 100%; text-align: left;
-  background: none; border: 1px solid var(--accent); color: var(--accent);
-  cursor: pointer; font-family: system-ui, sans-serif;
-  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em;
-  text-transform: uppercase; padding: 0.3rem 0.5rem;
-  margin-top: 0.8rem;
-}
-.iam-toc-cards-btn:hover { background: var(--accent); color: #fff; }
 .iam-version-block {
   margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--rule);
 }
@@ -75,7 +65,7 @@ body {
   padding: 0.28rem 0.4rem;
 }
 .iam-content {
-  padding: 3rem 3.5rem 2rem 3rem;
+  padding: 3rem 3.5rem 8rem 3rem;
   max-width: 740px;
 }
 
@@ -179,29 +169,6 @@ button.iam-drawer-trigger {
   text-transform: uppercase; padding: 0.28rem 0.7rem;
 }
 button.iam-drawer-trigger:hover { background: var(--accent); color: #fff; }
-.iam-content { --card-w: clamp(150px, 15vw, 300px); }
-.iam-facet { position: relative; }
-figure.iam-facet-card {
-  display: block; position: absolute; top: 1rem; left: calc(100% + 1.5rem);
-  width: var(--card-w); margin: 0;
-}
-figure.iam-facet-card img {
-  width: 100%; display: block; cursor: zoom-in; border-radius: 6px;
-  box-shadow: 0 1px 6px rgba(0,0,0,0.18);
-}
-figure.iam-facet-card figcaption {
-  font-family: system-ui, sans-serif; font-size: 0.68rem; color: var(--dim);
-  margin-top: 0.3rem; font-style: italic; text-align: center;
-}
-/* third column: cards sit to the right of the text column, beside their facet */
-.iam-content { max-width: calc(740px + var(--card-w) + 2.5rem); padding-right: calc(3.5rem + var(--card-w) + 2.5rem); }
-@media (max-width: 1150px) {
-  .iam-content { max-width: 740px; padding-right: 3.5rem; }
-  figure.iam-facet-card { position: static; width: min(170px, 50%); margin: 0.6rem auto; }
-}
-@media (max-width: 860px) {
-  .iam-content { padding-right: 1.4rem; }
-}
 
 /* ── Key Works ── */
 ul.iam-works { list-style: none; margin: 0; padding: 0; }
@@ -339,59 +306,6 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
 .iam-drawer-notes p { margin: 0 0 0.85em; }
 .iam-drawer-notes strong { color: var(--ink); }
 
-/* ── Card grid popup ── */
-.iam-card-grid-popup {
-  position: fixed; inset: 0; background: rgba(26,26,24,0.6);
-  display: flex; align-items: center; justify-content: center;
-  z-index: 65;
-}
-.iam-card-grid-popup[hidden] { display: none; }
-.iam-card-grid-popup-inner {
-  background: var(--bg); border: 1px solid var(--rule);
-  box-shadow: 0 12px 48px rgba(0,0,0,0.22);
-  max-width: min(900px, 94vw); max-height: 88vh;
-  overflow-y: auto; padding: 1.5rem;
-}
-.iam-card-grid-popup-bar {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 1rem;
-}
-.iam-card-grid-popup-bar h2 {
-  font-family: system-ui, sans-serif; font-size: 0.68rem;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--dim); font-weight: 700; margin: 0;
-}
-.iam-card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 1.1rem;
-}
-.iam-card-item { perspective: 800px; cursor: pointer; }
-.iam-card-inner {
-  position: relative; width: 100%; aspect-ratio: 2.5 / 3.5;
-  transform-style: preserve-3d;
-  transition: transform 450ms cubic-bezier(0.4,0,0.2,1);
-}
-.iam-card-item.is-flipped .iam-card-inner { transform: rotateY(180deg); }
-.iam-card-front, .iam-card-back {
-  position: absolute; inset: 0; backface-visibility: hidden;
-  border: 1px solid var(--rule); border-radius: 3px; overflow: hidden;
-  box-shadow: 2px 4px 14px rgba(0,0,0,0.13);
-}
-.iam-card-front img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.iam-card-back {
-  transform: rotateY(180deg); background: var(--bg);
-  padding: 0.8rem; display: flex; flex-direction: column; gap: 0.4rem;
-}
-.iam-card-back-name {
-  font-family: system-ui, sans-serif; font-size: 0.68rem; font-weight: 700;
-  letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent);
-}
-.iam-card-back-desc {
-  font-family: system-ui, sans-serif; font-size: 0.72rem;
-  color: var(--dim); line-height: 1.42;
-}
-
 /* ── Backdrop ── */
 .iam-backdrop {
   position: fixed; inset: 0; background: rgba(0,0,0,0.18); z-index: 55;
@@ -409,13 +323,13 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
   margin: 0 0 1.6rem; padding: 0.8rem 0;
 }
 .iam-extra-footer {
-  clear: both; border-top: 1px solid var(--rule); margin: 1.5rem 0 0;
-  padding-top: 0.7rem; font-size: 0.85rem; color: var(--dim);
+  clear: both; border-top: 1px solid var(--rule); margin: 3rem 0 0;
+  padding-top: 0.9rem; font-size: 0.85rem; color: var(--dim);
 }
 
 /* ── Provenance footer ── */
 .iam-provenance {
-  clear: both; margin: 1rem 0 0; padding-top: 0.6rem;
+  clear: both; margin: 4rem 0 0; padding-top: 0.8rem;
   border-top: 1px solid var(--rule);
   font-family: system-ui, sans-serif; font-size: 0.68rem;
   color: var(--dim); text-align: center;
@@ -450,8 +364,8 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
     border-bottom: 2px solid transparent;
   }
   .iam-toc-link.is-active { border-bottom-color: var(--accent); border-left-color: transparent; }
-  .iam-toc-divider, .iam-version-block { display: none; }
-  .iam-content { padding: 2rem 1.4rem 2rem; }
+  .iam-version-block { display: none; }
+  .iam-content { padding: 2rem 1.4rem 6rem; }
   .iam-portrait { width: min(160px, 40%); }
   .iam-name { font-size: clamp(2.2rem, 7vw, 3.2rem); }
   .iam-ai-voices-wrapper { margin: 0 -1.4rem; padding: 1rem 1.4rem 0.4rem; }
@@ -531,8 +445,6 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
       <li class="iam-toc-item"><a class="iam-toc-link" href="#iam-dateline">Timeline</a></li>
       <li class="iam-toc-item"><a class="iam-toc-link" href="#iam-links">Links</a></li>
   </ul>
-    <div class="iam-toc-divider"></div>
-    <button class="iam-toc-cards-btn">Facet Cards</button>
 </nav>
 <div class="iam-content">
 
@@ -545,7 +457,7 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
 </nav>
 </section>
 <header class="iam-masthead">
-  <p class="iam-aside">Profile by alvagante — 20261215-11:39</p>
+  <p class="iam-aside">Profile by alvagante — 20261215-12:16</p>
   <h1 class="iam-name">Alessandro Volta</h1>
   <p class="iam-title-line">I Am the Pile</p>
   <div class="iam-lead">
@@ -555,33 +467,21 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
 </header>
 <main>
 <section id="iam-biography">
-  <p>I am born in Como, on the eighteenth of February, 1745, in the Duchy of Milan. I am slow to speak as a child — the family worries. Then I do not stop.</p>
+  <p>I am born in Como on the eighteenth of February, 1745, in the Duchy of Milan, under a lake that keeps still for most of the year and holds the mountains upside down on its surface. I speak late as a child. They worry about me. Then I do not stop.</p>
 
-  <p>I have no great university behind me. I teach myself. I write letters to the men whose names I read, and I wait by the post for their answers. This is my first laboratory: paper, ink, patience.</p>
+  <p>I have no great school. I teach myself by reading and by writing letters — to Beccaria, to Nollet, to anyone in Europe who will answer a young man from a provincial town. I trust correspondence the way I trust an instrument: it travels, it returns, it can be checked.</p>
 
-  <p>From 1774 I teach physics at the Royal School in my own city. I am twenty-nine. I like a thing I can hold, a thing I can make again tomorrow and get the same result. I distrust what cannot be repeated.</p>
+  <p>From 1774 I teach physics at the Royal School in Como. I am not a theorist first. I am a builder first. Give me brass and resin and wire, and I will tell you something true tomorrow that I could only guess at today.</p>
 
-  <p>Let me tell you how I work. I build. I measure. I change one thing. I build again.</p>
+  <blockquote class="iam-pull">I trust what I can build and repeat. The rest is conversation.</blockquote>
 
-  <blockquote class="iam-pull">I trust what I can hold in my hand and make happen twice.</blockquote>
+  <p>In 1778 I go to Pavia, to the chair of experimental physics. I hold it for nearly forty years. My students idolise me, I am told; I only know that I like a full lecture hall and an experiment that works on the first attempt in front of forty witnesses.</p>
 
-  <p>In 1778 I am called to Pavia, to the chair of experimental physics. I hold it for nearly forty years. The students crowd the benches. I am not a modest man about my instruments — they work, and I say so.</p>
+  <p>And then there is the quarrel. Galvani and his frogs. I will not be unkind to him — he saw something real, and he saw it carefully. But I think he named it wrongly. I think the electricity was never in the animal. I spend years proving it, and the proof, when it comes, is not an argument. It is a stack of metal and wet cloth that produces a current which does not stop.</p>
 
-  <p>And then the great quarrel. Luigi Galvani, in Bologna, hangs frog legs and sees them twitch, and he names the cause <em>animal electricity</em> — a fluid native to the living body. I read him with admiration. Then I disagree.</p>
+  <p>That stack takes me to Paris, to Napoleon, who makes me a count and a senator. I accept the honours. I am courteous; I am proud; I am also, in the end, a man who would rather be home in Como with my family than seated in any institute.</p>
 
-  <p>I say the frog is a detector, nothing more. The true cause is the contact of two different metals against moist flesh. We write back and forth, courteously, for years. I do not hold him in contempt. He saw something real. He only named it wrongly.</p>
-
-  <p>To prove my case I must make electricity without any animal at all. So I stack the metals myself.</p>
-
-  <p>Silver. Zinc. A cloth soaked in brine. Silver. Zinc. Cloth. Again, and again, a tower of it. And from the top wire comes a current that does not stop — not a spark that flashes and dies, but a flow, steady, continuous, drawn from dead metal and salt water.</p>
-
-  <p>I had proved electricity need not come from life. It comes from contact. From chemistry. I am sixty-four years old, and I have made a thing the world did not have the week before.</p>
-
-  <p>In 1800 I describe it in a letter to Joseph Banks of the Royal Society in London. In 1801 I carry it to Paris and show it to Napoleon himself. He makes me a count, a senator of the Kingdom of Italy. The honours arrive, and I accept them, and still I would rather be home.</p>
-
-  <p>For I am, under all of it, a domestic man. I retire in 1819 to Como, to my family, to quiet. I fall ill in 1823. I die at Como on the fifth of March, 1827.</p>
-
-  <p>They have since named the unit of electric potential after me. The volt. I did not ask for that. I only wanted the current to flow — and it does, still, and does not stop.</p>
+  <p>I retire in 1819. Illness begins to find me in 1823. I die at Como on the fifth of March, 1827. They give my name to the measure of electric potential. I would have preferred they kept the instrument.</p>
 </section>
 
 <section id="iam-key-works">
@@ -589,22 +489,27 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
     <li class="iam-work">
       <span class="iam-work-title">The Electrophorus</span>
       <span class="iam-work-year">1775</span>
-      <span class="iam-work-desc">A resin cake and a metal plate that produce and carry static charge, renewable again and again by hand.</span>
+      <span class="iam-work-desc">A resin cake and a metal plate that renews static charge by hand, again and again.</span>
     </li>
     <li class="iam-work">
       <span class="iam-work-title">Isolation of Methane</span>
       <span class="iam-work-year">1776</span>
-      <span class="iam-work-desc">Marsh gas drawn from the mud of Lake Maggiore, collected, and ignited by an electric spark in a closed vessel.</span>
+      <span class="iam-work-desc">The flammable gas drawn from marsh mud at Lake Maggiore, fired by an electric spark.</span>
+    </li>
+    <li class="iam-work">
+      <span class="iam-work-title">The Eudiometer</span>
+      <span class="iam-work-year">1770s–1780s</span>
+      <span class="iam-work-desc">An instrument to measure the goodness of air by the spark and the volume it consumes.</span>
     </li>
     <li class="iam-work">
       <span class="iam-work-title">The Voltaic Pile</span>
       <span class="iam-work-year">1799–1800</span>
-      <span class="iam-work-desc">Stacked zinc and silver discs with brine-soaked cloth — the first source of steady, continuous electric current.</span>
+      <span class="iam-work-desc">Alternating zinc and silver discs with brine-soaked cloth — the first steady electric current.</span>
     </li>
     <li class="iam-work">
       <span class="iam-work-title">Letter to Joseph Banks, Royal Society</span>
       <span class="iam-work-year">1800</span>
-      <span class="iam-work-desc">The two-part announcement of the pile to London, published and read across Europe.</span>
+      <span class="iam-work-desc">The two-part report announcing the pile to London, printed for all of Europe to repeat.</span>
     </li>
   </ul>
 </section>
@@ -615,15 +520,14 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
     <h2 class="iam-facet-name">Como and the Electrophorus</h2>
     <figure class="iam-facet-img iam-float-right">
       <img src="./facet-como-electrophorus.png" alt="A young Alessandro Volta in an eighteenth-century Como workshop beside Lake Como, holding a metal plate over a resin disc, the electrophorus, small sparks, letters and instruments on the table, pencil-bw editorial biography illustration, transparent background.">
-      <figcaption>A plate, a cake of resin, and charge that returns.</figcaption>
+      <figcaption>The plate lifts, the spark follows.</figcaption>
     </figure>
     <div class="iam-facet-controls">
       <button class="iam-drawer-trigger" data-drawer="drawer-facet-1">Study</button>
     </div>
-    <figure class="iam-facet-card" data-desc="The electrophorus, 1775: a resin cake charged by friction and a metal plate that draws charge from it by induction, liftable and discharged over and over without recharging the cake."><img src="./facet-card-como-electrophorus.png" alt="Electrophorus card"><figcaption>The Electrophorus</figcaption></figure>
-    <p>In Como I have little but my own hands and the post. I write to men in Paris and London; I read their replies on the shore of the lake. This is where I learn that one need not be born in a capital to do the work.</p>
-    <p>In 1775 I rub a cake of resin, lay a metal plate upon it, touch the plate, and lift it away. It carries charge. And here is the beauty: the resin keeps its own charge. I draw spark after spark from the plate and the cake is not spent. I have made a well that does not empty.</p>
-    <p>A small thing, people say. I say every honest instrument teaches you the next one.</p>
+    <p>I am a young man writing above my station to men who have laboratories I can only imagine. Como gives me the lake, the mountains, and a great deal of time to think with my hands.</p>
+    <p>The electrophorus is my answer to a small, maddening problem: ordinary friction machines spend their charge in one gesture. I want charge I can take up, set down, and take up again. So I charge a cake of resin, lay a metal plate upon it, touch the plate once with my finger, and lift it away full. I do it again. And again. The resin does not tire.</p>
+    <p>It is a modest object. But it teaches me the habit of my whole life — that a good instrument is one you can run a hundred times and trust the hundredth as much as the first.</p>
   </section>
 
   <aside class="iam-drawer" id="drawer-facet-1">
@@ -632,19 +536,18 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
     <div class="iam-drawer-slides">
       <span class="iam-drawer-slides-label">Study notes</span>
       <ul>
-        <li><strong>Born:</strong> Como, Duchy of Milan, 18 Feb 1745</li>
-        <li><strong>Education:</strong> largely self-taught; learned by correspondence with European physicists</li>
-        <li><strong>First post:</strong> physics teacher, Royal School, Como, from 1774</li>
-        <li><strong>Electrophorus:</strong> invented 1775; Greek "charge-bearer"</li>
-        <li><strong>Principle:</strong> electrostatic induction, not friction transfer</li>
-        <li><strong>Key trait:</strong> the resin dielectric retains charge; the plate can be recharged indefinitely by lifting</li>
-        <li><strong>Significance:</strong> forerunner of the capacitor / condenser; reliable, repeatable static source</li>
+        <li><strong>Built:</strong> 1775, Como</li>
+        <li><strong>Name:</strong> <em>elettroforo perpetuo</em> — "perpetual charge carrier"</li>
+        <li><strong>Principle:</strong> electrostatic induction, not generation</li>
+        <li><strong>Parts:</strong> dielectric resin cake + conductive metal plate with insulating handle</li>
+        <li><strong>Cycle:</strong> charge resin → place plate → ground plate briefly → lift → plate carries opposite charge</li>
+        <li><strong>Key insight:</strong> one charging of the resin yields many deliveries from the plate</li>
+        <li><strong>Role in Como:</strong> teaching at the Royal School from 1774; largely self-educated by correspondence</li>
       </ul>
     </div>
     <div class="iam-drawer-notes">
       <span class="iam-drawer-notes-label">Notes</span>
-      <p>The electrophorus perpetuo is deceptively simple and physically deep. Unlike earlier friction machines, it exploits induction: charging the dielectric once allows repeated extraction of charge on the conductive plate, because lifting the plate against electrostatic attraction does the work that reappears as electrical energy. Volta did not strictly invent the principle — Wilcke had described a related device — but Volta's refinement, promotion, and theoretical grasp made it standard laboratory equipment across Europe.</p>
-      <p>It matters biographically because it establishes his lifelong method: physical intuition expressed through a robust, repeatable instrument. He thought with his hands. The electrophorus also set him toward questions of capacitance and electric "tension" — the conceptual seed of what would, decades later, become electric potential measured in his own name.</p>
+      <p>The electrophorus was not strictly Volta's invention from nothing — Johan Wilcke described a related device in 1762 — but Volta refined and popularised it into the standard laboratory instrument of static electricity for a generation. Its deeper importance is conceptual: it demonstrates that charge can be <em>induced</em> and transferred without being consumed at the source, foreshadowing the capacitor. Volta's lifelong preoccupation with "tension" (what we now call potential) and "capacity" grows directly out of handling this device. The ancestor of the modern electrostatic generator and, in principle, the photocopier drum, sits here on a Como workbench.</p>
     </div>
   </aside>
 
@@ -652,15 +555,14 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
     <h2 class="iam-facet-name">Marsh Fire</h2>
     <figure class="iam-facet-img iam-float-left">
       <img src="./facet-marsh-gas.png" alt="Alessandro Volta at a reedy marsh shore of Lake Maggiore stirring mud with a stick, collecting bubbling gas in an inverted glass jar, a small blue flame and an electric spark pistol beside him, pencil-bw editorial biography illustration, transparent background.">
-      <figcaption>Gas from the mud, lit by a spark.</figcaption>
+      <figcaption>Air that fires on a spark.</figcaption>
     </figure>
     <div class="iam-facet-controls">
       <button class="iam-drawer-trigger" data-drawer="drawer-facet-2">Study</button>
     </div>
-    <figure class="iam-facet-card" data-desc="Methane isolated 1776 from the marshes of Lake Maggiore; Volta collected 'combustible air' from disturbed sediment and ignited it with an electric spark inside a closed vessel."><img src="./facet-card-marsh-gas.png" alt="Marsh gas card"><figcaption>Marsh Gas</figcaption></figure>
-    <p>In 1776 I walk the reedy edges of Lake Maggiore. The old people know the shallows breathe — stir the mud and bubbles rise. Most men pass by. I stop, and I hold a jar upside-down over the rising gas.</p>
-    <p>I carry it home. It burns. A pale blue flame, obedient, from the rot of the marsh. I have isolated the combustible air — what others will later call methane.</p>
-    <p>Then I do the thing I most enjoy. I confine it in a closed vessel and fire it with an electric spark. A pistol that shoots on marsh breath. Two of my loves in one experiment: the chemistry of gases and the spark of electricity, married in a glass tube.</p>
+    <p>In 1776 I am wading at the edge of Lake Maggiore, stirring the black mud with a stick and watching the bubbles come up. Country people have always known these reeds breathe something that catches light. I want to catch it properly.</p>
+    <p>I invert a jar over the disturbed mud and gather the gas. It burns with a pale flame. I take it home, I purify it, I seal it in a vessel and fire it with an electric spark. The two halves of my curiosity — the air and the charge — meet in one small explosion. I call it my pistol.</p>
+    <p>I do not yet know all that this gas is. But I have isolated it, measured it, made it obey a spark on command. That is enough to begin.</p>
   </section>
 
   <aside class="iam-drawer" id="drawer-facet-2">
@@ -670,17 +572,16 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
       <span class="iam-drawer-slides-label">Study notes</span>
       <ul>
         <li><strong>Year:</strong> 1776, marshes of Lake Maggiore</li>
-        <li><strong>Discovery:</strong> isolated "combustible air" — methane (CH₄)</li>
-        <li><strong>Source:</strong> anaerobic decay of sediment; gas released by disturbing mud</li>
-        <li><strong>Prompt:</strong> read Benjamin Franklin on "flammable air" of swamps</li>
-        <li><strong>Demonstration:</strong> ignited gas with an electric spark in a sealed container — the "Volta pistol"</li>
-        <li><strong>Instrument line:</strong> led to the eudiometer, measuring air quality by spark-combustion</li>
+        <li><strong>Discovery:</strong> isolation of methane ("inflammable air of marshes")</li>
+        <li><strong>Method:</strong> stirred sediment, collected rising gas by inverted-jar displacement</li>
+        <li><strong>Demonstration:</strong> ignition by electric spark in a closed vessel — "Volta's pistol"</li>
+        <li><strong>Twin interests united:</strong> pneumatic chemistry + electricity</li>
+        <li><strong>Spin-off instrument:</strong> the eudiometer, measuring air "goodness" via spark combustion</li>
       </ul>
     </div>
     <div class="iam-drawer-notes">
       <span class="iam-drawer-notes-label">Notes</span>
-      <p>Volta's identification of methane is often overshadowed by the battery, but it is a genuine chemical first and shows the breadth of his curiosity in the era before the gas chemistry of Lavoisier was fully settled. Prompted by Franklin's remarks on inflammable swamp air, Volta systematically collected and characterized the gas, distinguishing its behavior on combustion.</p>
-      <p>The spark ignition experiment is the conceptual hinge of his career: it unites electricity as an agent with chemistry as a subject. The eudiometer that grew from it used the volume change after a spark-ignited combustion to assess the "goodness" of air — a practical, quantitative instrument. Here again the pattern holds: a field observation becomes a repeatable apparatus becomes a measurement.</p>
+      <p>Volta is credited as the discoverer of methane, though his contemporaries Benjamin Franklin and others had noted "flammable air" over marshes. Volta's contribution was systematic: collecting, purifying, and quantifying the gas, and crucially pairing it with electrical ignition. This work feeds his eudiometry — the attempt to measure the respirable quality of air by how much is consumed in a controlled spark-combustion. The marsh-gas pistol is a charming toy with a serious lineage: controlled electrical ignition of a fuel-air mixture is the ancestral principle of the internal combustion engine. Note the through-line: Volta is already, in 1776, thinking of electricity as a cause that acts on matter — a mindset that twenty years later lets him imagine metals, not frogs, as the true source of a current.</p>
     </div>
   </aside>
 
@@ -688,16 +589,14 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
     <h2 class="iam-facet-name">Galvani's Frog</h2>
     <figure class="iam-facet-img iam-float-right">
       <img src="./facet-galvani-frog.png" alt="A frog leg on a table touched by two different metal rods, an eighteenth century laboratory split between two debating scientists in period dress, one holding a bimetallic arc, pencil-bw editorial biography illustration, transparent background.">
-      <figcaption>Two metals, moist tissue, and a disagreement.</figcaption>
+      <figcaption>Two metals, one twitch.</figcaption>
     </figure>
     <div class="iam-facet-controls">
       <button class="iam-drawer-trigger" data-drawer="drawer-facet-3">Study</button>
     </div>
-    <figure class="iam-facet-card" data-desc="The Galvani–Volta controversy, 1790s: Galvani attributed frog-leg contractions to intrinsic 'animal electricity'; Volta argued the current arose from contact between dissimilar metals, the tissue serving only as detector."><img src="./facet-card-galvani-frog.png" alt="Galvani frog card"><figcaption>Animal Electricity</figcaption></figure>
-    <p>I read Galvani and I am moved. He is careful, he is honest, and his frogs twitch exactly as he says. He concludes the electricity lives inside the animal. A fluid of life.</p>
-    <p>I repeat his work. I see the twitch. But I notice the arc that touches the leg is made of two different metals. Change the metals, change the effect. Use one metal only, and much of it fades. So I say: the electricity is not in the frog. It is in the contact of the metals. The frog is a most delicate detector of a current coming from elsewhere.</p>
-    <p>I write this without scorn. He found a real phenomenon — a living tissue sensitive enough to reveal what no instrument of ours could then measure. He was wrong about the source and right about the sensitivity. To settle it, I had to build a source with no animal in it at all.</p>
-    <blockquote class="iam-pull">The frog is only the detector. The cause is the contact of the metals.</blockquote>
+    <p>Luigi Galvani is a careful man and a good one, and I say so openly. He hangs frog legs on brass hooks against an iron rail, and they twitch, and he concludes that the electricity lives inside the animal — a fluid native to the flesh.</p>
+    <p>I repeat his work faithfully. And I notice what he overlooks: the twitch is strongest when two <em>different</em> metals form the arc. Change both metals to the same, and the leg lies still. So I propose that the frog is not the generator but the instrument — a detector so delicate it registers a current the eye cannot see, a current born where the two metals meet the moisture.</p>
+    <p>We disagree for years, courteously and then less so. He is right that the frog responds to electricity. I am right that the electricity is not the frog's own. Out of this quarrel I am driven to one question: if metals make the current, can I make the current without any frog at all?</p>
   </section>
 
   <aside class="iam-drawer" id="drawer-facet-3">
@@ -706,18 +605,18 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
     <div class="iam-drawer-slides">
       <span class="iam-drawer-slides-label">Study notes</span>
       <ul>
-        <li><strong>Antagonist (collegial):</strong> Luigi Galvani, anatomist, Bologna</li>
-        <li><strong>Galvani's claim:</strong> "animal electricity" intrinsic to living tissue (1780s–1791)</li>
-        <li><strong>Volta's counter:</strong> bimetallic contact generates the current; tissue is passive conductor/detector</li>
-        <li><strong>Key evidence:</strong> effect depends on using two <em>dissimilar</em> metals</li>
-        <li><strong>Resolution:</strong> Volta's contact theory led to the pile; Galvani's instinct seeded electrophysiology / bioelectricity</li>
-        <li><strong>Terminology legacy:</strong> "galvanism," "galvanometer" from Galvani; "volt" from Volta</li>
+        <li><strong>Antagonist:</strong> Luigi Galvani (1737–1798), Bologna anatomist</li>
+        <li><strong>Galvani's claim (1791):</strong> "animal electricity" — a vital fluid stored in muscle/nerve</li>
+        <li><strong>Volta's counter:</strong> bimetallic contact electricity; tissue is the conductor and detector</li>
+        <li><strong>Decisive observation:</strong> response requires two <em>dissimilar</em> metals</li>
+        <li><strong>Who was right:</strong> both — Volta on the metals; Galvani on genuine bioelectricity (nerve impulses)</li>
+        <li><strong>Legacy terms:</strong> "galvanism," "galvanic cell," "to galvanise"</li>
+        <li><strong>Resolution:</strong> the dispute drove Volta to eliminate the frog entirely → the pile</li>
       </ul>
     </div>
     <div class="iam-drawer-notes">
       <span class="iam-drawer-notes-label">Notes</span>
-      <p>The dispute is a model of productive scientific disagreement. Both men were partly correct. Volta's contact (metallic-electricity) theory correctly identified that dissimilar metals in an electrolyte generate potential difference — the chemistry of the battery. Galvani's intuition that organisms generate and respond to electricity was vindicated in the nineteenth century as the foundation of electrophysiology; nerves and muscles do carry genuine bioelectric signals.</p>
-      <p>Notably, Volta's own contact theory was itself incomplete: he underrated the chemical reactions at the metal–electrolyte interfaces, believing contact alone sufficed. The chemical account of the battery emerged later. The lesson that outlived them both: the correct question ("where does the current come from?") can be answered two ways, and the instrument built to decide between them — the pile — reorganized the whole field.</p>
+      <p>This is one of the most productive disagreements in the history of science, precisely because neither party was wholly wrong. Galvani had, in fact, detected real bioelectricity — the electrical nature of nerve and muscle signalling, confirmed in the nineteenth century. Volta was correct that Galvani's specific experiments were dominated by the electromotive force of dissimilar metals in contact with an electrolyte. By pressing his "contact theory," Volta was forced to prove it by building a source of current that used no animal tissue at all. The irony is permanent: Volta "won" the public argument and built the battery, while Galvani's insight seeded electrophysiology and neuroscience. Both men's names survive — the volt and galvanism — fixed on opposite sides of the same table.</p>
     </div>
   </aside>
 
@@ -725,16 +624,15 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
     <h2 class="iam-facet-name">The Pile</h2>
     <figure class="iam-facet-img iam-float-left">
       <img src="./facet-voltaic-pile.png" alt="A tall voltaic pile of alternating silver and zinc discs with damp cloth layers, wires leading to a small glowing spark, Napoleon-era Paris salon with onlookers in the background, pencil-bw editorial biography illustration, transparent background.">
-      <figcaption>Silver, zinc, brine — and a current that does not stop.</figcaption>
+      <figcaption>A current that does not run out.</figcaption>
     </figure>
     <div class="iam-facet-controls">
       <button class="iam-drawer-trigger" data-drawer="drawer-facet-4">Study</button>
     </div>
-    <figure class="iam-facet-card" data-desc="The voltaic pile, 1799–1800: alternating silver and zinc discs separated by brine-soaked cloth, producing the first continuous electric current; announced to the Royal Society in 1800, demonstrated to Napoleon in 1801."><img src="./facet-card-voltaic-pile.png" alt="Voltaic pile card"><figcaption>The Voltaic Pile</figcaption></figure>
-    <p>Here is how I build it. A disc of zinc. A disc of silver. A disc of cloth soaked in brine. Then again — zinc, silver, cloth — up and up into a tower. Touch a wire to each end and the current flows. Not a crack and a flash, gone in an instant. A steady river of it, for as long as the metals and the brine hold out.</p>
-    <p>I had spent years insisting the frog was unnecessary. Now I had the proof standing on my bench, made of dead metal and salt water, no life anywhere in it, and it gave what no living creature's leg could give: a current that continues.</p>
-    <p>In 1800 I write it all to Joseph Banks in London, in two parts, and he reads it to the Royal Society. In 1801 I go to Paris and build the stack before Napoleon himself. He names me a count and a senator of the Kingdom of Italy. I bow, and I accept, and I am glad — but the honour I keep is the one no emperor granted: the thing works, and anyone may build it again.</p>
-    <blockquote class="iam-pull">No life anywhere in it, and still the current does not stop.</blockquote>
+    <p>So I build the thing the frog was only pretending to be. A disc of zinc. A disc of silver. A round of cloth soaked in brine. Then again — zinc, silver, brine — and again, as high as the column will stand before the weight presses the moisture out.</p>
+    <p>I touch the two ends and the current comes. Not a spark that flashes and dies, as from every machine before it, but a steady flow I can draw upon as long as the stack is wet. I feel it in my fingers, a persistent prickling. This is the astonishment of my life: electricity that does not stop.</p>
+    <blockquote class="iam-pull">Not a spark that flashes and dies — but a current that does not stop.</blockquote>
+    <p>In 1800 I write it all to Joseph Banks at the Royal Society, in two parts, so that any man in Europe can stack his own discs and find the same result. In 1801 I carry it to Paris and show it to Napoleon himself. He makes me a count and a senator. I am grateful. But the honour I value is older and plainer: the stack works, and it works for anyone who builds it right.</p>
   </section>
 
   <aside class="iam-drawer" id="drawer-facet-4">
@@ -743,20 +641,19 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
     <div class="iam-drawer-slides">
       <span class="iam-drawer-slides-label">Study notes</span>
       <ul>
-        <li><strong>Invented:</strong> 1799; announced 1800</li>
-        <li><strong>Structure:</strong> alternating zinc + silver (or copper) discs, each pair separated by brine- or acid-soaked cloth</li>
-        <li><strong>Output:</strong> first source of <em>continuous</em> (steady) electric current, not momentary discharge</li>
-        <li><strong>Announcement:</strong> two-part letter to Sir Joseph Banks, President of the Royal Society, 1800</li>
-        <li><strong>Demonstration:</strong> before Napoleon at the Institute of France, 1801</li>
-        <li><strong>Honours:</strong> made Count and Senator of the Kingdom of Italy</li>
-        <li><strong>Consequence:</strong> enabled electrolysis (Nicholson, Carlisle, Davy); founded electrochemistry</li>
-        <li><strong>Legacy unit:</strong> SI volt (V), electric potential, named 1881</li>
+        <li><strong>Built:</strong> 1799; announced 1800</li>
+        <li><strong>Structure:</strong> repeating zinc | silver | brine-soaked cloth discs stacked vertically</li>
+        <li><strong>First of its kind:</strong> continuous (DC) electric current source</li>
+        <li><strong>Announcement:</strong> two-part letter to Sir Joseph Banks, Royal Society, published 1800</li>
+        <li><strong>Demonstration:</strong> Institute of France, before Napoleon, 1801</li>
+        <li><strong>Honours:</strong> Count and Senator of the Kingdom of Italy</li>
+        <li><strong>Proved:</strong> electricity can be generated chemically — not only by living beings</li>
+        <li><strong>Founded:</strong> the field of electrochemistry</li>
       </ul>
     </div>
     <div class="iam-drawer-notes">
       <span class="iam-drawer-notes-label">Notes</span>
-      <p>The voltaic pile is one of the few single inventions that opens an entire science. Before it, electricity meant static charge — Leyden jars, sparks, discharges measured in instants. The pile supplied a sustained current, making controlled experiment possible. Within weeks of its publication, Nicholson and Carlisle used it to split water into hydrogen and oxygen; Humphry Davy went on to isolate new elements by electrolysis. The field of electrochemistry begins here.</p>
-      <p>There is irony in the pile's origin. Volta built it to disprove Galvani's "animal electricity," and succeeded — yet the device's true engine is chemical reaction at the electrode interfaces, something Volta's own contact theory underweighted. He proved his rival wrong while being partly wrong about his own machine. The invention outran its inventor's theory, as the best instruments often do. The naming of the volt in 1881, over half a century after his death, measures how far the current he started would run.</p>
+      <p>The voltaic pile is arguably the single most consequential instrument of the early nineteenth century. For the first time researchers had a reliable, continuous current rather than the momentary discharges of Leyden jars and friction machines. Within weeks of Volta's 1800 letter, Nicholson and Carlisle in London used a pile to electrolyse water into hydrogen and oxygen; Humphry Davy soon isolated sodium, potassium and other elements by electrolysis; the entire discipline of electrochemistry opens from this stack. Volta himself clung to his "contact theory" of the pile's action and underrated the chemical reactions at the metal–electrolyte interface, which are in fact the true source of the EMF — a final, fitting incompleteness. The SI unit of electric potential, the volt, was named in his honour at the International Electrical Congress of 1881. The instrument outgrew the man's own understanding of it, which is perhaps the highest proof that it was real.</p>
     </div>
   </aside>
 
@@ -766,10 +663,10 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
   <div class="iam-ai-voices-wrapper">
     <span class="iam-ai-voices-label">AI-imagined voice — not historical</span>
     <blockquote class="iam-quote iam-quote-ai">
-      <p>They gave me a title and a senator's seat, and I was grateful. But a count can be unmade by the next emperor. A stack of zinc and silver cannot be unmade by anyone, so long as there is brine and a patient hand to build it again.</p>
+      <p>Galvani gave the current a body. I only gave it back its honesty — it was never the frog's, it was the metals' all along.</p>
     </blockquote>
     <blockquote class="iam-quote iam-quote-ai">
-      <p>Galvani thought the lightning lived in the frog. I thought it lived between the metals. We were each half-blind, and between our two half-sights the current finally stood up and walked.</p>
+      <p>They can keep the title of count. Weigh me instead by the stack: zinc, silver, brine — and a current any honest hand can raise again.</p>
     </blockquote>
   </div>
 </section>
@@ -779,25 +676,30 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
     <a class="iam-link" href="https://en.wikipedia.org/wiki/Alessandro_Volta" target="_blank" rel="noopener noreferrer">
       <span class="iam-link-title">Alessandro Volta — Wikipedia</span>
       <span class="iam-link-source">en.wikipedia.org</span>
-      <span class="iam-link-desc">Primary biographical reference for dates, inventions, honours, and the dispute with Galvani.</span>
+      <span class="iam-link-desc">Primary reference for dates, works, the Pavia chair, and the Napoleonic honours.</span>
     </a>
     <a class="iam-link" href="https://en.wikipedia.org/wiki/Voltaic_pile" target="_blank" rel="noopener noreferrer">
       <span class="iam-link-title">Voltaic Pile — Wikipedia</span>
       <span class="iam-link-source">en.wikipedia.org</span>
-      <span class="iam-link-desc">Construction, chemistry, and the scientific aftermath of the first continuous-current battery.</span>
+      <span class="iam-link-desc">The construction and consequences of the first continuous-current battery.</span>
+    </a>
+    <a class="iam-link" href="https://en.wikipedia.org/wiki/Galvani%E2%80%93Volta_controversy" target="_blank" rel="noopener noreferrer">
+      <span class="iam-link-title">Galvani–Volta Controversy — Wikipedia</span>
+      <span class="iam-link-source">en.wikipedia.org</span>
+      <span class="iam-link-desc">The dispute over animal electricity that drove the invention of the pile.</span>
     </a>
     <a class="iam-link" href="https://en.wikipedia.org/wiki/Volt" target="_blank" rel="noopener noreferrer">
       <span class="iam-link-title">Volt — Wikipedia</span>
       <span class="iam-link-source">en.wikipedia.org</span>
-      <span class="iam-link-desc">The SI unit of electric potential named in his honour.</span>
+      <span class="iam-link-desc">The SI unit of electric potential that carries my name.</span>
     </a>
   </div>
 </section>
 
 <section id="iam-biography">
-  <p>I retired to Como in 1819, among my family, where I had always most wanted to be. The illnesses came in 1823 and did not leave. I died on the fifth of March, 1827.</p>
-  <p>I built the source. I proved the current need not come from life. What I never fully grasped is why it comes at all — what truly happens where the metal meets the brine. That answer belonged to men who came after me.</p>
-  <p>I leave them the pile, and the question still standing in it.</p>
+  <p>I insisted to the end that the current was born of contact — metal touching metal, metal touching brine. Where it truly comes from, in the chemistry of the discs themselves, I did not fully see.</p>
+  <p>I built the thing correctly. I did not entirely understand what I built.</p>
+  <p>Perhaps that is permitted. The stack still stands for anyone who wishes to raise it, and it still gives its current, long after I have no more to say about why.</p>
 </section>
 </main>
 
@@ -812,6 +714,7 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
 </section>
 
 <footer class="iam-extra-footer">
+<style>.iam-content{padding-bottom:2rem}.iam-extra-footer{margin-top:1.5rem;padding-top:.7rem}.iam-provenance{margin-top:1rem;padding-top:.6rem}</style>
 <p style="margin:0;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;font-family:'Courier New',Courier,monospace;font-size:.8rem;"><a href="https://abnormalia.com" aria-label="abnormalia" style="display:inline-flex;"><img src="/assets/img/logo.png" alt="abnormalia" style="height:1.4rem;width:auto;display:block;"></a><span>abnormalia.com &mdash; Lab42 Srl &mdash; <a href="/privacy/">Privacy</a> &middot; <a href="/cookies/">Cookies</a></span></p>
 </footer>
 
@@ -848,63 +751,6 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
     backdrop.hidden=true;
   }
 
-  // Card grid popup
-  var cardPopup=null;
-  function openCardPopup(){
-    if(cardPopup){cardPopup.hidden=false;return;}
-    var facetCards=Array.from(document.querySelectorAll('figure.iam-facet-card'));
-    if(!facetCards.length) return;
-    cardPopup=document.createElement('div');
-    cardPopup.className='iam-card-grid-popup';
-    var inner=document.createElement('div');
-    inner.className='iam-card-grid-popup-inner';
-    var bar=document.createElement('div');
-    bar.className='iam-card-grid-popup-bar';
-    var heading=document.createElement('h2');
-    heading.textContent='Facet Cards';
-    var closeBtn=document.createElement('button');
-    closeBtn.className='iam-drawer-close';
-    closeBtn.textContent='Close';
-    closeBtn.addEventListener('click',function(){cardPopup.hidden=true;});
-    bar.appendChild(heading); bar.appendChild(closeBtn);
-    inner.appendChild(bar);
-    var grid=document.createElement('div');
-    grid.className='iam-card-grid';
-    facetCards.forEach(function(card){
-      var img=card.querySelector('img');
-      var caption=card.querySelector('figcaption');
-      var name=caption?caption.textContent.trim():(img?img.alt:'');
-      var desc=card.getAttribute('data-desc')||'';
-      var item=document.createElement('div');
-      item.className='iam-card-item';
-      item.innerHTML='<div class="iam-card-inner">'+
-        '<div class="iam-card-front"><img src="'+(img?img.src:'')+'" alt="'+(img?img.alt:'')+'" loading="lazy" style="cursor:zoom-in"></div>'+
-        '<div class="iam-card-back"><div class="iam-card-back-name">'+escH(name)+'</div>'+
-        '<div class="iam-card-back-desc">'+escH(desc)+'</div></div>'+
-        '</div>';
-      item.addEventListener('click',function(){item.classList.toggle('is-flipped');});
-      var frontImg=item.querySelector('.iam-card-front img');
-      if(frontImg){frontImg.addEventListener('click',function(e){
-        e.stopPropagation();
-        var box=document.createElement('div');
-        box.className='iam-lightbox';
-        box.style.zIndex='90';
-        var big=document.createElement('img');
-        big.src=frontImg.src;big.alt=frontImg.alt;
-        box.appendChild(big);
-        box.addEventListener('click',function(){box.remove();});
-        document.body.appendChild(box);
-      });}
-      grid.appendChild(item);
-    });
-    inner.appendChild(grid);
-    cardPopup.appendChild(inner);
-    cardPopup.addEventListener('click',function(e){if(e.target===cardPopup)cardPopup.hidden=true;});
-    document.body.appendChild(cardPopup);
-  }
-
-  function escH(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-
   document.addEventListener('click',function(e){
     // Drawer trigger
     var trigger=e.target.closest?e.target.closest('.iam-drawer-trigger'):null;
@@ -919,12 +765,9 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
     if(e.target.closest&&(e.target.closest('.iam-drawer-close')||e.target.closest('.iam-backdrop'))){
       closeDrawers(); return;
     }
-    // Cards button
-    var cardsBtn=e.target.closest?e.target.closest('.iam-toc-cards-btn'):null;
-    if(cardsBtn){ openCardPopup(); return; }
     // Lightbox
     var zoomImg=e.target.closest?e.target.closest(
-      'figure.iam-facet-img img, figure.iam-facet-card img, figure.iam-portrait img, .iam-influence-section img'
+      'figure.iam-facet-img img, figure.iam-portrait img, .iam-influence-section img'
     ):null;
     if(zoomImg&&!e.target.closest('.iam-drawer')){
       var box=document.createElement('div');
@@ -944,7 +787,6 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
     if(e.key==='Escape'){
       closeDrawers();
       document.querySelectorAll('.iam-lightbox').forEach(function(b){b.remove();});
-      if(cardPopup) cardPopup.hidden=true;
     }
   });
 
@@ -964,7 +806,7 @@ button.iam-drawer-close:hover { background: var(--ink); color: var(--bg); border
 })();
 </script>
 
-<script type="application/json" id="iam-tracks-data">[{"title":"I Am the Pile","filename":"i-am-the-pile-mxomnvmq.mp3","lyrics":"Verse 1:\nI began as curiosity, a question in the air,\nWhen frogs and metals danced together, sparked beyond compare.\nIn Como, where the lakes run deep, I wondered at the sight—\nTwo metals kissed by moisture, and they whispered forth their light.\n\nChorus:\nI am the pile, the pile, stacked high and bright!\nDiscs of copper, zinc so white,\nSeparated, speaking true,\nElectrons flowing straight on through.\nI am the pile, the pile, the first of all—\nAnswering science's greatest call!\n\nVerse 2:\nThey said I was impossible, a trick, a sleight of hand,\nBut layered, lined, and patient, I could make the whole world stand.\nWithout the spark of flint or stone, without the flame so grand,\nI bore a steady current—can you comprehend my plan?\n\nChorus:\nI am the pile, the pile, stacked high and bright!\nDiscs of copper, zinc so white,\nSeparated, speaking true,\nElectrons flowing straight on through.\nI am the pile, the pile, the first of all—\nAnswering science's greatest call!\n\nBridge:\nOh, they called me \"volta's instrument,\" but I am more than that—\nI am the bridge between the worlds of thunder and the vat.\nNo Leyden jar, no static charge, but constant, sure, and slow,\nI proved that life and lightning share one elegant, steady flow.\nStaccato sparks within my heart, like fireflies aligned,\nAn ordered dance of energy that opens up the mind!\n\nChorus:\nI am the pile, the pile, stacked high and bright!\nDiscs of copper, zinc so white,\nSeparated, speaking true,\nElectrons flowing straight on through.\nI am the pile, the pile, the first of all—\nAnswering science's greatest call!\nI am the pile, the foundation strong—\nI taught the world where current belongs!"}]</script>
+<script type="application/json" id="iam-tracks-data">[{"title":"I Am the Pile","filename":"i-am-the-pile-mxomnvmq.mp3","lyrics":"Verse 1:\nI began as curiosity, a question in the air,\nWhen frogs and metals danced together, sparked beyond compare.\nIn Como, where the lakes run deep, I wondered at the sight—\nTwo metals kissed by moisture, and they whispered forth their light.\n\nChorus:\nI am the pile, the pile, stacked high and bright!\nDiscs of copper, zinc so white,\nSeparated, speaking true,\nElectrons flowing straight on through.\nI am the pile, the pile, the first of all—\nAnswering science's greatest call!\n\nVerse 2:\nThey said I was impossible, a trick, a sleight of hand,\nBut layered, lined, and patient, I could make the whole world stand.\nWithout the spark of flint or stone, without the flame so grand,\nI bore a steady current—can you comprehend my plan?\n\nChorus:\nI am the pile, the pile, stacked high and bright!\nDiscs of copper, zinc so white,\nSeparated, speaking true,\nElectrons flowing straight on through.\nI am the pile, the pile, the first of all—\nAnswering science's greatest call!\n\nBridge:\nOh, they called me \"volta's instrument,\" but I am more than that—\nI am the bridge between the worlds of thunder and the vat.\nNo Leyden jar, no static charge, but constant, sure, and slow,\nI proved that life and lightning share one elegant, steady flow.\nStaccato sparks within my heart, like fireflies aligned,\nAn ordered dance of energy that opens up the mind!\n\nChorus:\nI am the pile, the pile, stacked high and bright!\nDiscs of copper, zinc so white,\nSeparated, speaking true,\nElectrons flowing straight on through.\nI am the pile, the pile, the first of all—\nAnswering science's greatest call!\nI am the pile, the foundation strong—\nI taught the world where current belongs!\n"}]</script>
 <div id="iam-player">
   <audio id="iam-audio" preload="auto"></audio>
   <div id="iam-player-row">

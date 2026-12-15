@@ -127,7 +127,7 @@ inputs:
       default: opaque
     imageModel:
       type: string
-      default: gpt-image-2
+      default: gpt-image-2.5-sunburst
     imageSize:
       type: string
       default: 1024x1024
@@ -207,7 +207,7 @@ inputs:
       default: ixen-light
     infographicModel:
       type: string
-      default: gpt-image-2
+      default: gpt-image-2.5-sunburst
     infographicProvider:
       type: string
       enum:

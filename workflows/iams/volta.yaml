@@ -50,7 +50,6 @@ metaDomain: "Physics, electricity, chemistry"
 facets:
   - name: Como and the Electrophorus
     imageFilename: facet-como-electrophorus.png
-    cardFilename: facet-card-como-electrophorus.png
     details: >-
       I begin in Como, self-taught, writing to the great names of European
       physics. In 1775 I build the electrophorus: a resin cake, a metal plate,
@@ -63,7 +62,6 @@ facets:
 
   - name: Marsh Fire
     imageFilename: facet-marsh-gas.png
-    cardFilename: facet-card-marsh-gas.png
     details: >-
       In 1776, at Lake Maggiore, I stir the mud and collect the gas that rises.
       It burns. I isolate methane and ignite it with an electric spark in a
@@ -76,7 +74,6 @@ facets:
 
   - name: Galvani's Frog
     imageFilename: facet-galvani-frog.png
-    cardFilename: facet-card-galvani-frog.png
     details: >-
       Galvani's frog legs twitch and he calls it animal electricity. I answer
       that the twitch comes from two different metals touching moist tissue. The
@@ -89,7 +86,6 @@ facets:
 
   - name: The Pile
     imageFilename: facet-voltaic-pile.png
-    cardFilename: facet-card-voltaic-pile.png
     details: >-
       I stack silver and zinc discs with brine-soaked cloth between them, and
       the stack gives a current that does not run out. In 1800 I write to the
@@ -110,18 +106,15 @@ portraitFilename: portrait.png
 
 # -- Images --------------------------------------------------------------------
 imageStyle: pencil-bw
-imageBackground: opaque
-imageModel: gpt-image-2
+imageBackground: transparent
+imageModel: gpt-image-2.5-sunburst
 imageSize: 1024x1024
 imageQuality: high
 
-# -- Cards ---------------------------------------------------------------------
-cardStyle: iam-portrait
-
 # -- Influence map -------------------------------------------------------------
 influenceMapStyle: clean
-influenceMapModel: gpt-image-2
-influenceMapBackground: opaque
+influenceMapModel: gpt-image-2.5-sunburst
+influenceMapBackground: transparent
 influenceMapPrompt: >-
   Alessandro Volta's intellectual influences and scientific network: Benjamin
   Franklin, Giambattista Beccaria, Joseph Priestley, Antoine Lavoisier, Luigi
@@ -137,14 +130,63 @@ musicModel: unsloth
 musicInstrumental: false
 sunoVersion: chirp-v4-5
 unslothDurationS: 120
+musicProvider: existing_assets
+musicTracks:
+  - filename: i-am-the-pile-mxomnvmq.mp3
+    title: "I Am the Pile"
+    lyrics: |
+      Verse 1:
+      I began as curiosity, a question in the air,
+      When frogs and metals danced together, sparked beyond compare.
+      In Como, where the lakes run deep, I wondered at the sight—
+      Two metals kissed by moisture, and they whispered forth their light.
+
+      Chorus:
+      I am the pile, the pile, stacked high and bright!
+      Discs of copper, zinc so white,
+      Separated, speaking true,
+      Electrons flowing straight on through.
+      I am the pile, the pile, the first of all—
+      Answering science's greatest call!
+
+      Verse 2:
+      They said I was impossible, a trick, a sleight of hand,
+      But layered, lined, and patient, I could make the whole world stand.
+      Without the spark of flint or stone, without the flame so grand,
+      I bore a steady current—can you comprehend my plan?
+
+      Chorus:
+      I am the pile, the pile, stacked high and bright!
+      Discs of copper, zinc so white,
+      Separated, speaking true,
+      Electrons flowing straight on through.
+      I am the pile, the pile, the first of all—
+      Answering science's greatest call!
+
+      Bridge:
+      Oh, they called me "volta's instrument," but I am more than that—
+      I am the bridge between the worlds of thunder and the vat.
+      No Leyden jar, no static charge, but constant, sure, and slow,
+      I proved that life and lightning share one elegant, steady flow.
+      Staccato sparks within my heart, like fireflies aligned,
+      An ordered dance of energy that opens up the mind!
+
+      Chorus:
+      I am the pile, the pile, stacked high and bright!
+      Discs of copper, zinc so white,
+      Separated, speaking true,
+      Electrons flowing straight on through.
+      I am the pile, the pile, the first of all—
+      Answering science's greatest call!
+      I am the pile, the foundation strong—
+      I taught the world where current belongs!
 
 # -- Regeneration flags (images already generated; keep them) ------------------
 regenerate:
   portrait: false
   facetImages: false
-  facetCards: false
-  influenceMap: false
-  music: true
+  influenceMap: true
+  music: false
 
 # -- Site branding -------------------------------------------------------------
 credits: alvagante

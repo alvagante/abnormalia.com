@@ -36,7 +36,7 @@ export const extension = {
   methods: [{
     stageAllMedia: {
       description:
-        "Stage portrait, facet images, and facet cards from local files or verify assets already present in outputDir without making image API calls.",
+        "Stage portrait and facet images from local files or verify assets already present in outputDir without making image API calls.",
       arguments: z.object({
         provider: z.enum(["manual_file", "existing_assets"]).default(
           "existing_assets",
@@ -47,11 +47,9 @@ export const extension = {
         facets: z.array(z.object({
           name: z.string(),
           imageFilename: z.string(),
-          cardFilename: z.string().optional(),
         })).max(12).optional(),
         includePortrait: z.boolean().default(true),
         includeFacetImages: z.boolean().default(true),
-        includeFacetCards: z.boolean().default(true),
         extraFiles: z.array(z.string()).default([]),
         requireAll: z.boolean().default(true),
       }),
@@ -64,11 +62,9 @@ export const extension = {
           facets?: Array<{
             name: string;
             imageFilename: string;
-            cardFilename?: string;
           }>;
           includePortrait: boolean;
           includeFacetImages: boolean;
-          includeFacetCards: boolean;
           extraFiles: string[];
           requireAll: boolean;
         },
@@ -86,9 +82,6 @@ export const extension = {
         if (args.includePortrait) requested.add(args.portraitFilename);
         for (const facet of args.facets ?? []) {
           if (args.includeFacetImages) requested.add(facet.imageFilename);
-          if (args.includeFacetCards && facet.cardFilename) {
-            requested.add(facet.cardFilename);
-          }
         }
         for (const file of args.extraFiles) requested.add(file);
 

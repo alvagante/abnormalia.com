@@ -25,7 +25,7 @@ assetsRoot: ''
 mediaProvider: api
 imageStyle: technical-diagram
 imageBackground: transparent
-imageModel: gpt-image-1.5
+imageModel: gpt-image-2.5-sunburst
 imageSize: 1024x1024
 imageQuality: high
 cardStyle: tarot-technical
@@ -37,7 +37,7 @@ musicSkipThreshold: 0
 musicProvider: api
 sunoVersion: chirp-v4-5
 infographicStyle: editorial
-infographicModel: gpt-image-1.5
+infographicModel: gpt-image-2.5-sunburst
 infographicProvider: api
 cheatsheetProvider: api
 pageProvider: api

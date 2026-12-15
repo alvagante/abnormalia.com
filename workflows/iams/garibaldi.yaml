@@ -40,7 +40,6 @@ metaDomain: "Revolution, military leadership, Italian unification"
 facets:
   - name: Young Italy and Exile
     imageFilename: facet-young-italy-exile.png
-    cardFilename: facet-card-young-italy-exile.png
     details: >-
       I join Mazzini's Young Italy and accept that revolution makes me a wanted
       man. Exile is not absence; it is training. I carry Italy with me before
@@ -52,7 +51,6 @@ facets:
 
   - name: Anita and South America
     imageFilename: facet-anita-south-america.png
-    cardFilename: facet-card-anita-south-america.png
     details: >-
       I fight in Brazil and Uruguay, learn mobile war, and meet Anita. She is
       not an ornament to my legend; she rides, flees, fights, suffers, and dies
@@ -63,7 +61,6 @@ facets:
 
   - name: The Roman Republic
     imageFilename: facet-roman-republic.png
-    cardFilename: facet-card-roman-republic.png
     details: >-
       In 1849 I defend Rome for the republic with volunteers against French
       intervention. The city falls, but the defeat becomes a promise: Rome is
@@ -75,7 +72,6 @@ facets:
 
   - name: The Thousand
     imageFilename: facet-the-thousand.png
-    cardFilename: facet-card-the-thousand.png
     details: >-
       In 1860 I sail from Quarto with volunteers, land at Marsala, take Sicily
       and Naples, and give the conquest to Victor Emmanuel II. I win a kingdom
@@ -94,16 +90,13 @@ portraitFilename: portrait.png
 # -- Images --------------------------------------------------------------------
 imageStyle: pencil-bw
 imageBackground: transparent
-imageModel: gpt-image-1.5
+imageModel: gpt-image-2.5-sunburst
 imageSize: 1024x1024
 imageQuality: high
 
-# -- Cards ---------------------------------------------------------------------
-cardStyle: iam-portrait
-
 # -- Influence map -------------------------------------------------------------
 influenceMapStyle: clean
-influenceMapModel: gpt-image-1.5
+influenceMapModel: gpt-image-2.5-sunburst
 influenceMapBackground: transparent
 influenceMapPrompt: >-
   Giuseppe Garibaldi's revolutionary influences and political network: Mazzini,
@@ -123,7 +116,6 @@ sunoVersion: chirp-v4-5
 regenerate:
   portrait: true
   facetImages: true
-  facetCards: true
   influenceMap: true
   music: true
 

@@ -47,7 +47,6 @@ metaDomain: "Mathematics, physics, optics, natural philosophy"
 facets:
   - name: Woolsthorpe and the Plague Years
     imageFilename: facet-woolsthorpe-plague.png
-    cardFilename: facet-card-woolsthorpe-plague.png
     details: >-
       When Cambridge closes in 1665, I return to Woolsthorpe. Isolation gives
       me the space to work through fluxions, the colours of light, and the
@@ -61,7 +60,6 @@ facets:
 
   - name: The Principia
     imageFilename: facet-principia.png
-    cardFilename: facet-card-principia.png
     details: >-
       I turn motion into a language of laws and geometry. With Halley's urging
       and support, I publish the Principia in 1687: terrestrial falling and
@@ -74,7 +72,6 @@ facets:
 
   - name: Light in the Dark Room
     imageFilename: facet-opticks.png
-    cardFilename: facet-card-opticks.png
     details: >-
       I make a narrow beam of sunlight pass through a prism and refuse the
       comforting idea that the glass creates colour. White light is already
@@ -87,7 +84,6 @@ facets:
 
   - name: The Other Kingdoms
     imageFilename: facet-other-kingdoms.png
-    cardFilename: facet-card-other-kingdoms.png
     details: >-
       I read Scripture and alchemical texts with the same appetite I bring to
       geometry. At the Mint I track counterfeiters through London. In public I
@@ -109,16 +105,13 @@ portraitFilename: portrait.png
 # -- Images --------------------------------------------------------------------
 imageStyle: pencil-bw
 imageBackground: transparent
-imageModel: gpt-image-1.5
+imageModel: gpt-image-2.5-sunburst
 imageSize: 1024x1024
 imageQuality: high
 
-# -- Cards ---------------------------------------------------------------------
-cardStyle: iam-portrait
-
 # -- Influence map -------------------------------------------------------------
 influenceMapStyle: clean
-influenceMapModel: gpt-image-1.5
+influenceMapModel: gpt-image-2.5-sunburst
 influenceMapBackground: transparent
 influenceMapPrompt: >-
   Isaac Newton's intellectual influences and scientific network: Euclid,

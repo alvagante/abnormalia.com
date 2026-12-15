@@ -41,7 +41,6 @@ metaDomain: "Physics, relativity, public conscience"
 facets:
   - name: Annus Mirabilis
     imageFilename: facet-annus-mirabilis.png
-    cardFilename: facet-card-annus-mirabilis.png
     details: >-
       I am a patent clerk in Bern in 1905. I publish on light quanta, Brownian
       motion, special relativity, and E=mc^2. The work is radical, but I live it
@@ -52,7 +51,6 @@ facets:
 
   - name: General Relativity
     imageFilename: facet-general-relativity.png
-    cardFilename: facet-card-general-relativity.png
     details: >-
       I search for a theory where gravity is not a force but geometry. In 1915
       I present the field equations. In 1919, starlight bending near the eclipsed
@@ -63,7 +61,6 @@ facets:
 
   - name: Exile and Conscience
     imageFilename: facet-exile-conscience.png
-    cardFilename: facet-card-exile-conscience.png
     details: >-
       I leave Germany in 1933 and do not return. I become a refugee scholar at
       Princeton. I warn Roosevelt because I fear Nazi Germany, then I spend the
@@ -74,7 +71,6 @@ facets:
 
   - name: The Unfinished Field
     imageFilename: facet-unfinished-field.png
-    cardFilename: facet-card-unfinished-field.png
     details: >-
       I resist the idea that quantum theory is complete. I debate Bohr, pursue a
       unified field theory, and accept isolation as the price of trying to keep
@@ -93,16 +89,13 @@ portraitFilename: portrait.png
 # -- Images --------------------------------------------------------------------
 imageStyle: pencil-bw
 imageBackground: transparent
-imageModel: gpt-image-1.5
+imageModel: gpt-image-2.5-sunburst
 imageSize: 1024x1024
 imageQuality: high
 
-# -- Cards ---------------------------------------------------------------------
-cardStyle: iam-portrait
-
 # -- Influence map -------------------------------------------------------------
 influenceMapStyle: clean
-influenceMapModel: gpt-image-1.5
+influenceMapModel: gpt-image-2.5-sunburst
 influenceMapBackground: transparent
 influenceMapProvider: existing_assets
 influenceMapPrompt: >-
@@ -168,7 +161,6 @@ timelineProvider: existing_assets
 regenerate:
   portrait: false
   facetImages: false
-  facetCards: false
   influenceMap: false
   music: false
 

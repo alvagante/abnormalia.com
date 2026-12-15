@@ -1,6 +1,6 @@
 id: 26cc0fe1-5b01-4bae-b431-0ee50ecf67b7
 name: generate-iams
-description: Generate one self-contained I Am biography minisite per subject under iam/<slug>/ with portrait, facet images and cards, influence map, soundtrack, and self-narrated HTML page.
+description: Generate one self-contained I Am biography minisite per subject under iam/<slug>/ with portrait, facet images, influence map, soundtrack, and self-narrated HTML page.
 tags: {}
 inputs:
   type: object
@@ -70,16 +70,13 @@ inputs:
       default: "white"
     imageModel:
       type: string
-      default: "gpt-image-2"
+      default: "gpt-image-2.5-sunburst"
     imageSize:
       type: string
       default: "1024x1024"
     imageQuality:
       type: string
       default: "high"
-    cardStyle:
-      type: string
-      default: "iam-portrait"
     mediaProvider:
       type: string
       enum:
@@ -97,7 +94,7 @@ inputs:
       default: "node-graph"
     influenceMapModel:
       type: string
-      default: "gpt-image-2"
+      default: "gpt-image-2.5-sunburst"
     influenceMapBackground:
       type: string
       default: "opaque"
@@ -202,9 +199,6 @@ inputs:
         facetImages:
           type: boolean
           default: true
-        facetCards:
-          type: boolean
-          default: true
         influenceMap:
           type: boolean
           default: true
@@ -235,10 +229,10 @@ jobs:
     weight: 0
 
   - name: media
-    description: Generate, copy, or verify portrait, facet images, and cards.
+    description: Generate, copy, or verify portrait and facet images.
     steps:
       - name: media-iam
-        description: Generate portrait + all facet images + all facet cards for the subject.
+        description: Generate portrait + all facet images for the subject.
         forEach:
           item: run
           in: '${{ inputs.mediaProvider == "api" ? [inputs.slug] : [] }}'
@@ -258,15 +252,13 @@ jobs:
             imageBackground: ${{ inputs.imageBackground }}
             imageSize: ${{ inputs.imageSize }}
             imageQuality: ${{ inputs.imageQuality }}
-            cardStyle: ${{ inputs.cardStyle }}
             regeneratePortrait: ${{ !(has(inputs.regenerate) && has(inputs.regenerate.portrait) && !inputs.regenerate.portrait) }}
             regenerateFacetImages: ${{ !(has(inputs.regenerate) && has(inputs.regenerate.facetImages) && !inputs.regenerate.facetImages) }}
-            regenerateFacetCards: ${{ !(has(inputs.regenerate) && has(inputs.regenerate.facetCards) && !inputs.regenerate.facetCards) }}
         dependsOn: []
         weight: 0
         allowFailure: false
       - name: media-assets-iam
-        description: Copy or verify portrait + all facet images + all facet cards for the subject.
+        description: Copy or verify portrait + all facet images for the subject.
         forEach:
           item: run
           in: '${{ inputs.mediaProvider == "api" ? [] : [inputs.slug] }}'
@@ -283,7 +275,6 @@ jobs:
             facets: ${{ inputs.facets }}
             includePortrait: true
             includeFacetImages: true
-            includeFacetCards: true
             requireAll: true
         dependsOn: []
         weight: 0
@@ -382,7 +373,7 @@ jobs:
             filename: influence-map.png
             htmlFilename: influence-map.html
             outputDir: ${{ 'iam/' + inputs.slug }}
-            branding: "${{ {'logo': inputs.brandingLogo, 'name': inputs.brandingName, 'link': inputs.brandingLink} }}"
+            branding: "${{ {'logo': '', 'name': inputs.brandingName, 'link': inputs.brandingLink} }}"
         dependsOn: []
         weight: 0
         allowFailure: false
@@ -463,7 +454,6 @@ jobs:
             outputDir: ${{ 'iam/' + inputs.slug }}
             includePortrait: false
             includeFacetImages: false
-            includeFacetCards: false
             extraFiles:
               - timeline.html
             requireAll: true
@@ -523,7 +513,6 @@ jobs:
             facts: ${{ inputs.facts }}
             sourceMode: ${{ inputs.sourceMode }}
             facets: ${{ inputs.facets }}
-            cards: "${{ inputs.facets.map(f, {'path': f.cardFilename, 'title': f.name}) }}"
             persona: ${{ inputs.persona }}
             portraitPath: ${{ inputs.portraitFilename }}
             influencePath: influence-map.html
@@ -562,7 +551,6 @@ jobs:
             subjectType: ${{ inputs.subjectType }}
             details: ${{ inputs.details }}
             facets: ${{ inputs.facets }}
-            cards: "${{ inputs.facets.map(f, {'path': f.cardFilename, 'title': f.name}) }}"
             persona: ${{ inputs.persona }}
             portraitPath: ${{ inputs.portraitFilename }}
             influencePath: influence-map.html
